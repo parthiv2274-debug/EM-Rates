@@ -1,0 +1,643 @@
+<title>EM Policy Rate Monitor</title>
+<meta name="description" content="Fair value, alerts, relative value and scenarios for EM central-bank policy rates (BIS data).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: sticky top bar (product, as-of, live config chip, tabs) over a 12-col panel grid; summary first, detail below. */
+:root {
+  --bg: #f3f5f8; --surface: #fcfcfd; --surface-2: #eef1f5; --ink: #111923; --ink-2: #4a5462; --muted: #7d8592;
+  --line: #e1e4ea; --axis: #c3c8d0; --accent: #1c5cab; --accent-ink: #ffffff; --accent-soft: #dde8f7;
+  --ridge: #2a78d6; --rf: #eb6834; --ens: #1baf7a; --band1: rgba(17,25,35,.14); --band2: rgba(17,25,35,.07);
+  --cut: #2a78d6; --cut-deep: #104281; --hike: #e34948; --hike-deep: #a32929; --mid: #f0efec;
+  --good: #0ca30c; --warning: #fab219; --serious: #ec835a; --critical: #d03b3b; --info: #8a93a0;
+  --f-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r: 6px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0d1116; --surface: #151a21; --surface-2: #1c222b; --ink: #eef1f5; --ink-2: #b8c0cc; --muted: #8a93a0;
+    --line: #262d37; --axis: #3a424e; --accent: #5598e7; --accent-ink: #0d1116; --accent-soft: #1b2b44;
+    --ridge: #3987e5; --rf: #d95926; --ens: #199e70; --band1: rgba(238,241,245,.16); --band2: rgba(238,241,245,.07);
+    --cut: #3987e5; --cut-deep: #6da7ec; --hike: #e66767; --hike-deep: #f09a9a; --mid: #383835;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d1116; --surface: #151a21; --surface-2: #1c222b; --ink: #eef1f5; --ink-2: #b8c0cc; --muted: #8a93a0;
+  --line: #262d37; --axis: #3a424e; --accent: #5598e7; --accent-ink: #0d1116; --accent-soft: #1b2b44;
+  --ridge: #3987e5; --rf: #d95926; --ens: #199e70; --band1: rgba(238,241,245,.16); --band2: rgba(238,241,245,.07);
+  --cut: #3987e5; --cut-deep: #6da7ec; --hike: #e66767; --hike-deep: #f09a9a; --mid: #383835;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 14px/1.5 var(--f-body); margin: 0; }
+.wrap { max-width: 1440px; margin: 0 auto; padding-inline: 20px; }
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); }
+.top-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding-block: 12px 8px; }
+.brand { display: flex; align-items: baseline; gap: 10px; margin-right: auto; }
+.brand h1 { font: 700 20px/1.1 var(--f-display); letter-spacing: .01em; margin: 0; text-wrap: balance; }
+.brand .sub { color: var(--muted); font-size: 12.5px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2);
+        border-radius: 999px; padding: 3px 10px; font: 500 12px/1.4 var(--f-mono); white-space: nowrap; }
+button.chip { cursor: pointer; }
+button.chip:hover { border-color: var(--accent); color: var(--ink); }
+nav.tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+nav.tabs button { font: 600 13px/1 var(--f-display); letter-spacing: .03em; text-transform: uppercase; color: var(--muted); background: none;
+                  border: 0; border-bottom: 2px solid transparent; padding: 10px 12px 9px; cursor: pointer; white-space: nowrap; }
+nav.tabs button:hover { color: var(--ink); }
+nav.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main { padding-block: 18px 40px; }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; min-width: 0; }
+.span-12 { grid-column: span 12; } .span-8 { grid-column: span 8; } .span-7 { grid-column: span 7; } .span-6 { grid-column: span 6; }
+.span-5 { grid-column: span 5; } .span-4 { grid-column: span 4; }
+@media (max-width: 1100px) { .span-8, .span-7, .span-6, .span-5, .span-4 { grid-column: span 12; } }
+.panel h2 { font: 600 14px/1.3 var(--f-display); letter-spacing: .04em; text-transform: uppercase; margin: 0 0 2px; color: var(--ink); }
+.panel .hint { color: var(--muted); font-size: 12.5px; margin: 0 0 10px; max-width: 75ch; }
+.chart { width: 100%; height: 320px; }
+.chart.tall { height: 420px; } .chart.short { height: 240px; }
+.tbl-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { font: 600 11.5px/1.3 var(--f-display); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); text-align: left;
+     padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th.num, td.num { text-align: right; }
+td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+tr.click { cursor: pointer; } tr.click:hover td { background: var(--surface-2); }
+.cc { font: 600 12px/1 var(--f-mono); color: var(--ink-2); background: var(--surface-2); border-radius: 4px; padding: 2px 5px; margin-right: 6px; }
+.pos { color: var(--hike); } .neg { color: var(--cut); }
+.sev { display: inline-flex; align-items: center; gap: 6px; font: 600 12px/1 var(--f-display); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.sev i { display: none; }
+.sev.Critical i { background: var(--critical); } .sev.Serious i { background: var(--serious); } .sev.Warning i { background: var(--warning); } .sev.Info i { background: var(--info); }
+.sev.Critical::before { content: "▲"; color: var(--critical); font-size: 10px; } .sev.Serious::before { content: "●"; color: var(--serious); font-size: 10px; }
+.sev.Warning::before { content: "◆"; color: var(--warning); font-size: 10px; } .sev.Info::before { content: "○"; color: var(--info); font-size: 10px; }
+.alert-row td:first-child { border-left: 3px solid transparent; }
+.alert-row.Critical td:first-child { border-left-color: var(--critical); } .alert-row.Serious td:first-child { border-left-color: var(--serious); }
+.alert-row.Warning td:first-child { border-left-color: var(--warning); } .alert-row.Info td:first-child { border-left-color: var(--info); }
+.alert-row.resolved td { color: var(--muted); }
+.status { font: 500 11px/1 var(--f-mono); text-transform: uppercase; padding: 3px 6px; border-radius: 4px; background: var(--surface-2); color: var(--ink-2); }
+.status.new { background: var(--accent-soft); color: var(--accent); } .status.resolved { text-decoration: line-through; }
+.counts { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 4px 0 10px; }
+.note { max-width: 78ch; }
+.note h3 { font: 700 17px/1.3 var(--f-display); margin: 0 0 4px; text-wrap: balance; }
+.note h4 { font: 600 12.5px/1.3 var(--f-display); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin: 14px 0 4px; }
+.note ul { margin: 0; padding-left: 18px; } .note li { margin: 3px 0; } .note p { margin: 6px 0; }
+.note em { color: var(--muted); font-size: 12.5px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 10px 12px; }
+.tile .k { font: 600 11px/1.2 var(--f-display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tile .v { font: 500 22px/1.25 var(--f-mono); margin-top: 4px; }
+.tile .d { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+.pill { display: inline-block; font: 600 11.5px/1 var(--f-mono); padding: 3px 7px; border-radius: 999px; background: var(--surface-2); color: var(--ink-2); }
+.pill.tight { background: color-mix(in srgb, var(--hike) 16%, transparent); color: var(--hike); }
+.pill.loose { background: color-mix(in srgb, var(--cut) 16%, transparent); color: var(--cut); }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 14px; }
+.toolbar h2.cty { font: 700 26px/1.1 var(--f-display); margin: 0; }
+select, input[type="text"], input[type="number"] { font: 14px var(--f-body); color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 5px; padding: 6px 8px; }
+input[type="number"] { width: 92px; font-family: var(--f-mono); }
+.btn { font: 600 13px/1 var(--f-body); border: 1px solid var(--axis); background: var(--surface); color: var(--ink); border-radius: 5px; padding: 8px 12px; cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.seg { display: inline-flex; border: 1px solid var(--axis); border-radius: 6px; overflow: hidden; }
+.seg button { font: 600 13px/1 var(--f-body); background: var(--surface); color: var(--ink-2); border: 0; padding: 8px 12px; cursor: pointer; border-right: 1px solid var(--axis); }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--ink-2); margin-bottom: 4px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+.legend i.box { height: 10px; width: 12px; border-radius: 2px; }
+.muted { color: var(--muted); } .small { font-size: 12.5px; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 22px; }
+.field label { display: block; font: 600 12px/1.3 var(--f-display); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 4px; }
+.field .row { display: flex; align-items: center; gap: 10px; }
+.field input[type="range"] { flex: 1; accent-color: var(--accent); min-width: 0; }
+.field .help { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.cbox-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 4px 12px; }
+.cbox { display: flex; align-items: center; gap: 8px; font-size: 13.5px; padding: 3px 0; cursor: pointer; }
+.field label.cbox { font: 400 13.5px/1.4 var(--f-body); text-transform: none; letter-spacing: 0; color: var(--ink); margin: 0; }
+.cbox input { accent-color: var(--accent); width: 16px; height: 16px; }
+.region-h { font: 600 12px/1 var(--f-display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 12px 0 6px; }
+textarea.code { width: 100%; min-height: 640px; white-space: pre; overflow-x: auto; font: 12.5px/1.5 var(--f-mono); color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 12px; resize: vertical; }
+.cov td.cell { text-align: center; font: 12px var(--f-mono); }
+.toast { position: fixed; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--surface);
+         padding: 8px 14px; border-radius: 6px; font-size: 13px; z-index: 50; }
+.empty { color: var(--muted); font-size: 13px; padding: 10px 0; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; font-size: 13px; }
+.kv dt { color: var(--muted); } .kv dd { margin: 0; font-family: var(--f-mono); }
+footer { color: var(--muted); font-size: 12px; padding-block: 0 30px; }
+.nbref { font: 500 11px/1.4 var(--f-mono); color: var(--muted); white-space: nowrap; margin-left: 4px; }
+@media (max-width: 640px) { .brand h1 { font-size: 18px; } .chart { height: 280px; } .chart.tall { height: 340px; } .tile .v { font-size: 19px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="top-row">
+      <div class="brand"><h1>EM Policy Rate Monitor</h1><span class="sub" id="sub"></span></div>
+      <span class="chip" id="asof"></span>
+      <button class="chip" id="cfgchip" title="Open settings"></button>
+    </div>
+    <nav class="tabs" role="tablist" id="tabs"></nav>
+  </div>
+</header>
+<main class="wrap" id="main"></main>
+<footer class="wrap" id="foot"></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.6.0/echarts.min.js"></script>
+<script>
+const D = /*__DASHBOARD_DATA__*/null;
+const TABS = [["overview", "Overview"], ["country", "Country"], ["cross", "Cross-country"], ["scenarios", "Scenarios"], ["models", "Models"], ["health", "Data health"], ["settings", "Settings"]];
+const MODEL_LABEL = { ridge: "Ridge", rf: "Random forest", ens: "Ensemble" };
+const SEV = { Critical: 0, Serious: 1, Warning: 2, Info: 3 };
+const META = D.meta, C = D.countries, ORDER = META.order;
+const DEF = { model: META.config.GAP_MODEL, z: META.config.ALERT_Z, zc: META.config.ALERT_Z_CRITICAL, dis: META.config.DISAGREE_BP,
+              reerz: META.config.REER_Z, cpiz: META.config.CPI_Z, hidden: [], extra: [], customScen: [],
+              wfStart: META.walk_forward_start, useLLM: META.use_llm, refresh: META.refresh_data };
+const KEY = "emrm-settings-v2";
+let S = Object.assign({}, DEF);
+try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) S = Object.assign({}, DEF, s); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+let state = { tab: "overview", country: null, scen: { fed: 100, usd: 0, cpi: 0 } };
+
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+const nz = v => v !== null && v !== undefined && !Number.isNaN(v);
+const f0 = v => nz(v) ? Math.round(v).toLocaleString("en-US") : "–";
+const sbp = v => nz(v) ? (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(Math.round(v)).toLocaleString("en-US") + "bp" : "–";
+const sgn = (v, d = 1) => nz(v) ? (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d) : "–";
+const pct = (v, d = 2) => nz(v) ? v.toFixed(d) + "%" : "–";
+const cls = v => !nz(v) ? "" : v > 0 ? "pos" : v < 0 ? "neg" : "";
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const visible = () => ORDER.filter(c => !S.hidden.includes(c));
+const modelled = () => visible().filter(c => C[c].modelled);
+const name = c => (C[c] && C[c].name) || c;
+const ccTag = c => `<span class="cc">${esc(c)}</span>`;
+const toast = msg => { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 1800); };
+const NOW = D.snap_now, PREV = D.snap_prev;
+const zOf = (r, m = S.model) => r ? r["z_" + m] : null, gapOf = (r, m = S.model) => r ? r["gap_" + m] : null;
+const nbRef = s => `<span class="nbref">· Notebook §${s}</span>`;
+const hasEC = () => typeof echarts !== "undefined";
+
+let charts = [];
+function chart(id, option) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (!hasEC()) { el.innerHTML = '<p class="empty">Charts need the ECharts library from cdnjs.cloudflare.com, which did not load. Tables still work.</p>'; el.style.height = "auto"; return; }
+  const inst = echarts.init(el, null, { renderer: "canvas" });
+  inst.setOption(Object.assign({ animation: !matchMedia("(prefers-reduced-motion: reduce)").matches, textStyle: { fontFamily: css("--f-body"), color: css("--ink-2") } }, option));
+  charts.push(inst);
+  return inst;
+}
+const disposeCharts = () => { charts.forEach(c => c.dispose()); charts = []; };
+addEventListener("resize", () => charts.forEach(c => c.resize()));
+const axisBase = () => ({ axisLine: { lineStyle: { color: css("--axis") } }, axisTick: { show: false }, axisLabel: { color: css("--muted"), fontFamily: css("--f-mono"), fontSize: 11 },
+                          splitLine: { lineStyle: { color: css("--line") } } });
+const tip = (extra = {}) => Object.assign({ trigger: "axis", backgroundColor: css("--surface"), borderColor: css("--line"), textStyle: { color: css("--ink"), fontSize: 12 },
+                                           axisPointer: { type: "line", lineStyle: { color: css("--muted"), type: "dashed" } }, confine: true }, extra);
+const yearLabels = { interval: (i, v) => v.endsWith("-01"), formatter: v => v.slice(0, 4) };
+const dot = color => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${color};margin-right:6px"></span>`;
+
+/* ---------- alerts (mirrors section 5.1 in the notebook) ---------- */
+function alertsFor(snap) {
+  const out = [];
+  for (const c of visible()) {
+    const r = snap[c]; if (!r) continue;
+    const z = zOf(r), gap = gapOf(r);
+    if (nz(z) && Math.abs(z) >= S.z) {
+      const sev = Math.abs(z) >= S.zc ? "Critical" : "Serious";
+      out.push([c, sev, "Fair-value gap", `Policy ${sbp(gap)} vs fair value (z ${sgn(z)}), ${gap > 0 ? "too tight: cuts likely, receive" : "too loose: hikes likely, pay"}`]);
+    }
+    if (nz(r.disagree_bp) && Math.abs(r.disagree_bp) >= S.dis) out.push([c, "Warning", "Models disagree", `Ridge ${pct(r.fv_ridge)} vs RF ${pct(r.fv_rf)} (${sbp(r.disagree_bp)} apart): treat the fair value with care`]);
+    if (nz(r.reer_z) && Math.abs(r.reer_z) >= S.reerz) out.push([c, "Warning", "FX valuation extreme", `REER ${sgn(r.reer_dev)}% vs 5y average (z ${sgn(r.reer_z)}): ${r.reer_dev > 0 ? "rich, room to cut" : "cheap, constrains cuts"}`]);
+    if (nz(r.cpi_z) && Math.abs(r.cpi_z) >= S.cpiz) out.push([c, "Warning", "Inflation momentum breakout", `6m annualised CPI ${pct(r.cpi_6m_ann, 1)} vs YoY ${pct(r.cpi_yoy, 1)} (z ${sgn(r.cpi_z)})`]);
+  }
+  return out.map(([country, severity, rule, detail]) => ({ country, severity, rule, detail }));
+}
+function liveAlerts() {
+  const now = alertsFor(NOW), prev = alertsFor(PREV), k = a => a.country + "|" + a.rule;
+  const pk = new Set(prev.map(k)), nk = new Set(now.map(k));
+  now.forEach(a => a.status = pk.has(k(a)) ? "ongoing" : "new");
+  const resolved = prev.filter(a => !nk.has(k(a))).map(a => Object.assign(a, { status: "resolved" }));
+  const stale = D.stale.filter(s => !S.hidden.includes(s.country)).map(s => ({ country: s.country, severity: "Info", rule: "Stale data", detail: `${s.variable} last observed ${s.last_obs} (${s.months_behind}m behind the table)`, status: "ongoing" }));
+  const so = { new: 0, ongoing: 1, resolved: 2 };
+  return [...now, ...stale, ...resolved].sort((a, b) => so[a.status] - so[b.status] || SEV[a.severity] - SEV[b.severity] || a.country.localeCompare(b.country));
+}
+function alertTable(list, withCountry = true) {
+  if (!list.length) return '<p class="empty">No alerts at these thresholds.</p>';
+  return `<div class="tbl-wrap"><table><thead><tr><th>Status</th><th>Severity</th>${withCountry ? "<th>Country</th>" : ""}<th>Rule</th><th>Detail</th></tr></thead><tbody>${
+    list.map(a => `<tr class="alert-row ${a.severity} ${a.status} ${withCountry ? "click" : ""}" data-c="${a.country}"><td><span class="status ${a.status}">${a.status}</span></td><td><span class="sev ${a.severity}"><i></i>${a.severity}</span></td>${withCountry ? `<td>${ccTag(a.country)}${esc(name(a.country))}</td>` : ""}<td>${esc(a.rule)}</td><td class="small">${esc(a.detail)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+function alertCounts(list) {
+  const act = list.filter(a => a.status !== "resolved");
+  return `<div class="counts">${["Critical", "Serious", "Warning", "Info"].map(s => `<span class="sev ${s}"><i></i>${s} <b style="font-family:var(--f-mono);margin-left:4px">${act.filter(a => a.severity === s).length}</b></span>`).join("")}</div>`;
+}
+
+/* ---------- RV pairs (mirrors section 4.5) ---------- */
+function rvPairs(top = 6) {
+  const ok = modelled().filter(c => NOW[c] && Math.sign(NOW[c].gap_ridge) === Math.sign(NOW[c].gap_rf));
+  const rows = [];
+  for (const a of ok) for (const b of ok) {
+    if (a === b) continue;
+    const za = zOf(NOW[a]), zb = zOf(NOW[b]);
+    if (nz(za) && nz(zb) && za > zb) rows.push({ receive: a, pay: b, z: za - zb, gap: gapOf(NOW[a]) - gapOf(NOW[b]), ga: gapOf(NOW[a]), gb: gapOf(NOW[b]) });
+  }
+  rows.sort((x, y) => y.z - x.z);
+  const seen = {}, keep = [];
+  for (const r of rows) { if ((seen[r.receive] || 0) < 2 && (seen[r.pay] || 0) < 2) { keep.push(r); seen[r.receive] = (seen[r.receive] || 0) + 1; seen[r.pay] = (seen[r.pay] || 0) + 1; } if (keep.length === top) break; }
+  return keep;
+}
+
+/* ---------- markdown (morning note) ---------- */
+function md(src) {
+  const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<em>$1</em>");
+  let html = "", inList = false;
+  for (const line of src.split("\n")) {
+    if (/^- /.test(line)) { if (!inList) { html += "<ul>"; inList = true; } html += `<li>${inline(line.slice(2))}</li>`; continue; }
+    if (inList) { html += "</ul>"; inList = false; }
+    if (/^# /.test(line)) html += `<h3>${inline(line.slice(2))}</h3>`;
+    else if (/^## /.test(line)) html += `<h4>${inline(line.slice(3))}</h4>`;
+    else if (line.trim()) html += `<p>${inline(line)}</p>`;
+  }
+  return html + (inList ? "</ul>" : "");
+}
+
+/* ---------- shell ---------- */
+function header() {
+  $("#sub").textContent = `${modelled().length} central banks modelled · BIS data`;
+  $("#asof").textContent = `Data to ${META.as_of_label}`;
+  const changed = ["model", "z", "zc", "dis", "reerz", "cpiz"].some(k => S[k] !== DEF[k]) || S.hidden.length;
+  $("#cfgchip").innerHTML = `${MODEL_LABEL[S.model]} · |z| ≥ ${S.z.toFixed(2)}${changed ? ' · <span style="color:var(--accent)">custom</span>' : ""}`;
+  $("#tabs").innerHTML = TABS.map(([k, l]) => `<button role="tab" aria-selected="${state.tab === k}" data-tab="${k}">${l}</button>`).join("");
+  $("#foot").innerHTML = `Source: Bank for International Settlements statistics API. Generated ${esc(META.generated)} by <code>bis_em_rates_monitor.ipynb</code>. Fair values are walk-forward out of sample from ${esc(META.walk_forward_start)}. The models do not see market pricing. Every panel names the notebook section that explains it.`;
+}
+function go(tab, country) {
+  state.tab = tab; if (country) state.country = country;
+  if (!state.country || !C[state.country]) state.country = (modelled()[0] || ORDER[0]);
+  try { history.replaceState(null, "", `#${tab}${tab === "country" ? "/" + state.country : ""}`); } catch (e) {}
+  render();
+}
+function render() {
+  disposeCharts(); header();
+  const fn = { overview: rOverview, country: rCountry, cross: rCross, scenarios: rScen, models: rModels, health: rHealth, settings: rSettings }[state.tab];
+  $("#main").innerHTML = ""; fn($("#main"));
+  document.querySelectorAll("tr.click[data-c]").forEach(tr => tr.addEventListener("click", () => go("country", tr.dataset.c)));
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-tab]"); if (t) go(t.dataset.tab);
+  if (e.target.closest("#cfgchip")) go("settings");
+});
+
+/* ---------- Overview ---------- */
+function rOverview(m) {
+  const al = liveAlerts();
+  m.innerHTML = `<div class="grid">
+    <section class="panel span-5"><div class="note">${md(D.note)}</div><p class="small muted" style="margin-top:12px">Note written by: ${esc(META.note_source)} · at notebook settings. The alerts and tables update with Settings. ${nbRef("5.2")}</p></section>
+    <section class="panel span-7"><h2>Alerts</h2><p class="hint">${MODEL_LABEL[S.model]} fair value · gap alert at |z| ≥ ${S.z} (critical ≥ ${S.zc}). Status compares this month (${META.as_of}) with last month under the same rules. Click a row to open the country. ${nbRef("5.1")}</p>${alertCounts(al)}${alertTable(al)}</section>
+    <section class="panel span-12"><h2>League table</h2><p class="hint">Ranked by real policy rate. Gap = policy rate minus ${MODEL_LABEL[S.model].toLowerCase()} fair value: positive is too tight (receive), negative is too loose (pay). Click a row for the deep-dive. ${nbRef("4.2")}</p><div class="tbl-wrap" id="league"></div></section>
+    <section class="panel span-12"><h2>Policy cycles</h2><p class="hint">6-month change in each policy rate, bp. Blue = cutting, red = hiking. Hover for values. ${nbRef("3")}</p><div id="heat" class="chart tall"></div></section>
+  </div>`;
+  const rows = visible().map(c => ({ c, ...C[c].latest, gap: gapOf(NOW[c]), z: zOf(NOW[c]), status: C[c].cycle.status })).sort((a, b) => b.real_rate - a.real_rate);
+  const maxR = Math.max(...rows.map(r => Math.abs(r.real_rate || 0)), 1);
+  $("#league").innerHTML = `<table><thead><tr><th>#</th><th>Country</th><th class="num">Policy</th><th class="num">CPI YoY</th><th>Real rate</th><th class="num">vs Fed</th><th class="num">6m chg</th><th class="num">Gap</th><th class="num">z</th><th>Cycle</th></tr></thead><tbody>${
+    rows.map((r, i) => `<tr class="click" data-c="${r.c}"><td class="num muted">${i + 1}</td><td>${ccTag(r.c)}${esc(name(r.c))}${C[r.c].modelled ? "" : ' <span class="muted small">chart-only</span>'}</td><td class="num">${pct(r.rate)}</td><td class="num">${pct(r.cpi_yoy, 1)}</td>
+    <td style="min-width:150px"><div style="display:flex;align-items:center;gap:8px"><span style="font-family:var(--f-mono);width:52px;text-align:right">${pct(r.real_rate, 1)}</span><span style="flex:1;height:8px;position:relative;background:var(--surface-2);border-radius:2px"><span style="position:absolute;left:${r.real_rate < 0 ? 50 - Math.abs(r.real_rate) / maxR * 50 : 50}%;width:${Math.abs(r.real_rate) / maxR * 50}%;top:0;bottom:0;border-radius:2px;background:${r.real_rate < 0 ? "var(--cut)" : "var(--hike)"}"></span></span></div></td>
+    <td class="num">${sgn(r.carry_vs_fed, 2)}</td><td class="num ${cls(r.rate_chg6)}">${sbp(r.rate_chg6)}</td><td class="num ${cls(r.gap)}">${sbp(r.gap)}</td><td class="num">${sgn(r.z)}</td><td class="small">${esc(r.status)}</td></tr>`).join("")}</tbody></table>`;
+  const H = D.heat, vis = H.countries.filter(c => visible().includes(c)), data = [];
+  vis.forEach((c, yi) => H.values[H.countries.indexOf(c)].forEach((v, xi) => data.push([xi, yi, v])));
+  chart("heat", { tooltip: { backgroundColor: css("--surface"), borderColor: css("--line"), textStyle: { color: css("--ink") }, formatter: p => `${ccTag(vis[p.value[1]])}${esc(name(vis[p.value[1]]))}<br>${H.dates[p.value[0]]}: <b>${sbp(p.value[2])}</b> over 6m` },
+    grid: { left: 52, right: 16, top: 8, bottom: 64 }, xAxis: { type: "category", data: H.dates, ...axisBase(), axisLabel: { ...axisBase().axisLabel, ...yearLabels }, splitLine: { show: false } },
+    yAxis: { type: "category", data: vis, inverse: true, ...axisBase(), splitLine: { show: false } },
+    visualMap: { min: -400, max: 400, calculable: false, orient: "horizontal", left: "center", bottom: 4, itemHeight: 220, itemWidth: 10, text: ["+400bp hiking", "cutting −400bp"], textStyle: { color: css("--muted"), fontSize: 11 },
+                 inRange: { color: [css("--cut-deep"), css("--cut"), css("--mid"), css("--hike"), css("--hike-deep")] } },
+    series: [{ type: "heatmap", data, itemStyle: { borderColor: css("--surface"), borderWidth: 0.5 } }] });
+}
+
+/* ---------- Country ---------- */
+function rCountry(m) {
+  const c = state.country, X = C[c], r = NOW[c] || {}, lat = X.latest, cyc = X.cycle;
+  const opts = visible().map(k => `<option value="${k}" ${k === c ? "selected" : ""}>${k} · ${esc(name(k))}${C[k].modelled ? "" : " (chart-only)"}</option>`).join("");
+  const z = zOf(r), gap = gapOf(r), fvv = r["fv_" + S.model];
+  const zp = !nz(z) ? "" : `<span class="pill ${gap > 0 ? "tight" : "loose"}">z ${sgn(z)} · ${gap > 0 ? "tight → receive" : "loose → pay"}</span>`;
+  const al = liveAlerts().filter(a => a.country === c);
+  m.innerHTML = `<div class="toolbar"><h2 class="cty">${esc(X.name)}</h2><span class="cc">${c}</span><span class="muted small">${esc(X.region)}${X.modelled ? "" : " · chart-only (not modelled)"}</span>
+      <span style="margin-left:auto;display:flex;gap:8px;align-items:center"><button class="btn" id="prev" aria-label="Previous country">←</button><label class="muted small" for="csel">Country</label><select id="csel">${opts}</select><button class="btn" id="next" aria-label="Next country">→</button></span></div>
+    <div class="tiles" style="margin-bottom:14px">
+      <div class="tile"><div class="k">Policy rate</div><div class="v">${pct(lat.rate)}</div><div class="d">${sbp(lat.rate_chg6)} over 6m</div></div>
+      <div class="tile"><div class="k">Real rate</div><div class="v">${pct(lat.real_rate)}</div><div class="d">CPI ${pct(lat.cpi_yoy, 1)} YoY</div></div>
+      ${X.modelled ? `<div class="tile"><div class="k">Fair value · ${MODEL_LABEL[S.model]}</div><div class="v">${pct(fvv)}</div><div class="d">gap <b class="${cls(gap)}">${sbp(gap)}</b> ${zp}</div></div>` : ""}
+      <div class="tile"><div class="k">Cycle</div><div class="v" style="font-family:var(--f-display);font-weight:600">${esc(cyc.status)}</div><div class="d">${cyc.status === "on hold" ? `last move ${esc(cyc.since || "–")} (${f0(cyc.months_since_last_move)}m ago)` : `since ${esc(cyc.since)} · ${sbp(cyc.depth_bp)}${nz(cyc.pct_typical) ? ` · ${cyc.pct_typical}% of typical` : ""}`}</div></div>
+      <div class="tile"><div class="k">Fed beta (10y)</div><div class="v">${f0(X.fed_beta.last_10y)}</div><div class="d">bp per 100bp Fed · R² ${nz(X.fed_beta.r2_10y) ? X.fed_beta.r2_10y.toFixed(2) : "–"}</div></div>
+    </div>
+    <div class="grid">
+      <section class="panel span-8"><h2>${X.modelled ? "Policy rate vs fair value" : "Policy rate, inflation and real rate"}</h2><p class="hint">${X.modelled ? `Walk-forward out-of-sample fair values from ${META.walk_forward_start}. Shaded bands = ±1σ / ±2σ around the ${MODEL_LABEL[S.model].toLowerCase()} fair value (σ = RMS of past misses). ${nbRef("4.2")}` : "Chart-only countries are not modelled. Turkey's high-inflation regime would distort the pooled model."}</p>
+        <div class="legend">${X.modelled ? `<span><i style="background:var(--ink)"></i>Policy rate</span><span><i style="background:var(--ridge)"></i>Ridge</span><span><i style="background:var(--rf)"></i>Random forest</span><span><i style="background:var(--ens)"></i>Ensemble</span><span><i class="box" style="background:var(--band1)"></i>±1σ</span><span><i class="box" style="background:var(--band2)"></i>±2σ</span>` : `<span><i style="background:var(--ink)"></i>Policy rate</span><span><i style="background:var(--rf)"></i>CPI YoY</span><span><i style="background:var(--ridge)"></i>Real rate</span>`}</div>
+        <div id="c_fv" class="chart tall"></div></section>
+      <section class="panel span-4"><h2>Alerts</h2><p class="hint">At current settings. ${nbRef("5.1")}</p>${alertTable(al, false)}
+        <h2 style="margin-top:16px">Data freshness</h2><div class="tbl-wrap"><table><thead><tr><th>Series</th><th>Last</th><th>Status</th></tr></thead><tbody>${X.fresh.map(f => `<tr><td>${esc(f.variable)}</td><td class="num">${esc(f.last_obs)}</td><td><span class="status ${f.status === "OK" ? "" : "new"}">${esc(f.status)}</span></td></tr>`).join("")}</tbody></table></div></section>
+      ${X.modelled ? `<section class="panel span-6"><h2>Why this fair value? Ridge waterfall</h2><p class="hint">Each input's contribution in bp (coefficient × distance from the training average), from the pooled average through the country effect to fair value. Red pushes fair value up, blue down. ${nbRef("4.4")}</p><div id="c_wf" class="chart"></div></section>
+      <section class="panel span-6"><h2>Scenario sensitivity</h2><p class="hint">Change in fair value under the preset shocks, bp. Build your own in the Scenarios tab. ${nbRef("4.6")}</p><div class="legend"><span><i class="box" style="background:var(--ridge)"></i>Ridge</span><span><i class="box" style="background:var(--rf)"></i>Random forest</span></div><div id="c_sc" class="chart"></div></section>` : ""}
+      <section class="panel span-12"><h2>Current cycle vs history</h2><p class="hint">${cyc.status === "on hold" ? "No active cycle. On hold since the last move." : `Cumulative bp since each ${esc(cyc.status)} cycle began. Current cycle highlighted; past cycles in grey. Median past depth ${sbp(cyc.median_past_depth_bp)} over ${f0(cyc.median_past_months)} months.`} ${nbRef("3.1")}</p><div id="c_cy" class="chart"></div></section>
+    </div>`;
+  $("#csel").addEventListener("change", e => go("country", e.target.value));
+  const vs = visible(), idx = vs.indexOf(c);
+  $("#prev").addEventListener("click", () => go("country", vs[(idx - 1 + vs.length) % vs.length]));
+  $("#next").addEventListener("click", () => go("country", vs[(idx + 1) % vs.length]));
+  const dates = META.dates, s = X.s;
+  if (X.modelled) {
+    const i0 = dates.indexOf("2010-01"), dd = dates.slice(i0), cut = a => a.slice(i0);
+    const fvm = cut(s["fv_" + S.model]), rms = cut(s["rms_" + S.model]);
+    const lo = k => fvm.map((v, i) => nz(v) && nz(rms[i]) ? +(v - k * rms[i] / 100).toFixed(2) : null);
+    const wd = k => fvm.map((v, i) => nz(v) && nz(rms[i]) ? +(2 * k * rms[i] / 100).toFixed(2) : null);
+    const line = (n, d, color, w = 1.6, z = 3) => ({ name: n, type: "line", data: d, showSymbol: false, lineStyle: { width: w, color }, itemStyle: { color }, z, connectNulls: false });
+    chart("c_fv", { tooltip: tip({ formatter: ps => { const i = ps[0].dataIndex; return `<b>${dd[i]}</b><br>${dot(css("--ink"))}Policy ${pct(cut(s.rate)[i])}<br>${dot(css("--ridge"))}Ridge ${pct(cut(s.fv_ridge)[i])}<br>${dot(css("--rf"))}RF ${pct(cut(s.fv_rf)[i])}<br>${dot(css("--ens"))}Ensemble ${pct(cut(s.fv_ens)[i])}<br>Gap (${MODEL_LABEL[S.model]}) <b>${nz(fvm[i]) ? sbp((cut(s.rate)[i] - fvm[i]) * 100) : "–"}</b>`; } }),
+      grid: { left: 44, right: 58, top: 10, bottom: 28 }, xAxis: { type: "category", data: dd, boundaryGap: false, ...axisBase(), axisLabel: { ...axisBase().axisLabel, ...yearLabels }, splitLine: { show: false } },
+      yAxis: { type: "value", scale: true, ...axisBase(), axisLabel: { ...axisBase().axisLabel, formatter: v => v + "%" } },
+      series: [
+        { name: "b2lo", type: "line", data: lo(2), stack: "b2", lineStyle: { opacity: 0 }, showSymbol: false, silent: true, tooltip: { show: false } },
+        { name: "b2", type: "line", data: wd(2), stack: "b2", lineStyle: { opacity: 0 }, areaStyle: { color: css("--band2") }, showSymbol: false, silent: true },
+        { name: "b1lo", type: "line", data: lo(1), stack: "b1", lineStyle: { opacity: 0 }, showSymbol: false, silent: true },
+        { name: "b1", type: "line", data: wd(1), stack: "b1", lineStyle: { opacity: 0 }, areaStyle: { color: css("--band1") }, showSymbol: false, silent: true },
+        line("Ridge", cut(s.fv_ridge), css("--ridge"), 1.3), line("Random forest", cut(s.fv_rf), css("--rf"), 1.3), line("Ensemble", cut(s.fv_ens), css("--ens"), 1.6),
+        Object.assign(line("Policy rate", cut(s.rate), css("--ink"), 2.4, 5), { step: "end", endLabel: { show: true, formatter: () => pct(lastVal(cut(s.rate))), color: css("--ink"), fontFamily: css("--f-mono"), fontSize: 11 } })] });
+    // waterfall
+    const wf = X.waterfall.filter(([k, v]) => Math.abs(v) >= 1 || k === "pooled average");
+    let run = 0; const base = [], val = [], labels = [];
+    wf.forEach(([k, v]) => { labels.push(k); base.push(v >= 0 ? run : run + v); val.push({ value: Math.abs(v), raw: v, itemStyle: { color: ["pooled average", "country effect"].includes(k) ? css("--axis") : v >= 0 ? css("--hike") : css("--cut"), borderRadius: 3 } }); run += v; });
+    labels.push("fair value"); base.push(0); val.push({ value: run, raw: run, itemStyle: { color: css("--ridge"), borderRadius: 3 } });
+    chart("c_wf", { tooltip: { trigger: "item", backgroundColor: css("--surface"), borderColor: css("--line"), textStyle: { color: css("--ink") }, formatter: p => `${esc(labels[p.dataIndex])}: <b>${p.dataIndex === labels.length - 1 ? pct(run / 100) : sbp(val[p.dataIndex].raw)}</b>` },
+      grid: { left: 48, right: 10, top: 16, bottom: 74 }, xAxis: { type: "category", data: labels, ...axisBase(), axisLabel: { ...axisBase().axisLabel, rotate: 40, interval: 0 } },
+      yAxis: { type: "value", ...axisBase(), axisLabel: { ...axisBase().axisLabel, formatter: v => (v / 100).toFixed(0) + "%" } },
+      series: [{ type: "bar", stack: "w", data: base, itemStyle: { color: "transparent" }, silent: true, tooltip: { show: false } },
+               { type: "bar", stack: "w", data: val, barWidth: "58%", label: { show: true, position: "top", formatter: p => p.dataIndex === labels.length - 1 ? pct(run / 100) : sbp(val[p.dataIndex].raw).replace("bp", ""), color: css("--ink-2"), fontSize: 10, fontFamily: css("--f-mono") } },
+               { type: "scatter", data: labels.map((l, i) => i === labels.length - 1 ? lat.rate * 100 : null), symbol: "diamond", symbolSize: 12, itemStyle: { color: css("--ink") }, z: 5, tooltip: { formatter: () => `Actual policy rate <b>${pct(lat.rate)}</b>` } }] });
+    // scenarios
+    const sn = Object.keys(X.scen);
+    chart("c_sc", { tooltip: tip({ axisPointer: { type: "shadow" }, formatter: ps => `<b>${esc(sn[ps[0].dataIndex])}</b><br>${ps.map(p => `${dot(p.color)}${p.seriesName} ${sbp(p.value)}`).join("<br>")}` }),
+      grid: { left: 132, right: 18, top: 6, bottom: 24 }, yAxis: { type: "category", data: sn, inverse: true, ...axisBase(), splitLine: { show: false }, axisLabel: { ...axisBase().axisLabel, fontFamily: css("--f-body"), formatter: v => v.replace(" (", "\n(") } },
+      xAxis: { type: "value", ...axisBase(), axisLabel: { ...axisBase().axisLabel, formatter: v => v + "bp" } },
+      series: [{ name: "Ridge", type: "bar", data: sn.map(k => X.scen[k][0]), itemStyle: { color: css("--ridge"), borderRadius: 2 }, barWidth: 8 },
+               { name: "Random forest", type: "bar", data: sn.map(k => X.scen[k][1]), itemStyle: { color: css("--rf"), borderRadius: 2 }, barWidth: 8 }] });
+  } else {
+    const i0 = dates.indexOf("2010-01"), dd = dates.slice(i0), cut = a => a.slice(i0);
+    const line = (n, d, color, w) => ({ name: n, type: "line", data: d, showSymbol: false, lineStyle: { width: w, color }, itemStyle: { color } });
+    chart("c_fv", { tooltip: tip({ valueFormatter: v => pct(v) }), grid: { left: 44, right: 14, top: 10, bottom: 28 },
+      xAxis: { type: "category", data: dd, boundaryGap: false, ...axisBase(), axisLabel: { ...axisBase().axisLabel, ...yearLabels }, splitLine: { show: false } },
+      yAxis: { type: "value", ...axisBase(), axisLabel: { ...axisBase().axisLabel, formatter: v => v + "%" } },
+      series: [Object.assign(line("Policy rate", cut(s.rate), css("--ink"), 2.4), { step: "end" }), line("CPI YoY", cut(s.cpi), css("--rf"), 1.4), line("Real rate", cut(s.real), css("--ridge"), 1.4)] });
+  }
+  // cycle chart
+  const paths = cyc.paths || [];
+  if (!paths.length) { const el = $("#c_cy"); el.innerHTML = '<p class="empty">No active cycle to compare.</p>'; el.style.height = "auto"; }
+  else {
+    const maxLen = Math.max(...paths.map(p => p.pts.length));
+    chart("c_cy", { tooltip: { trigger: "item", backgroundColor: css("--surface"), borderColor: css("--line"), textStyle: { color: css("--ink") }, formatter: p => `${esc(p.seriesName)} cycle<br>month ${p.dataIndex}: <b>${sbp(p.value)}</b>` },
+      grid: { left: 52, right: 60, top: 10, bottom: 34 }, xAxis: { type: "category", data: [...Array(maxLen).keys()], name: "months since start", nameLocation: "middle", nameGap: 24, nameTextStyle: { color: css("--muted"), fontSize: 11 }, ...axisBase(), splitLine: { show: false } },
+      yAxis: { type: "value", ...axisBase(), axisLabel: { ...axisBase().axisLabel, formatter: v => v + "bp" } },
+      series: paths.map(p => ({ name: p.label, type: "line", data: p.pts, showSymbol: false, symbolSize: 6, step: "end", z: p.current ? 5 : 2,
+        lineStyle: { width: p.current ? 2.6 : 1.2, color: p.current ? css("--ens") : css("--axis") }, itemStyle: { color: p.current ? css("--ens") : css("--axis") },
+        emphasis: { focus: "series", lineStyle: { width: 2.6 } }, endLabel: { show: p.current, formatter: () => "now", color: css("--ink"), fontSize: 11 } })) });
+  }
+}
+const lastVal = a => { for (let i = a.length - 1; i >= 0; i--) if (nz(a[i])) return a[i]; return null; };
+const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+
+/* ---------- Cross-country ---------- */
+function rCross(m) {
+  const md_ = modelled(), vis = visible(), rv = rvPairs();
+  m.innerHTML = `<div class="grid">
+    <section class="panel span-7"><h2>Fair-value gaps today</h2><p class="hint">Policy rate minus fair value, bp. Bars = ${MODEL_LABEL[S.model].toLowerCase()}; markers = each model. Positive = too tight (receive); negative = too loose (pay). Axis labels show the z-score. ${nbRef("4.2")}</p>
+      <div class="legend"><span><i class="box" style="background:var(--hike)"></i>Too tight</span><span><i class="box" style="background:var(--cut)"></i>Too loose</span><span><i class="box" style="background:var(--ridge);border-radius:50%"></i>Ridge</span><span><i class="box" style="background:var(--rf);transform:rotate(45deg) scale(.8)"></i>Random forest</span></div><div id="x_gap" class="chart tall"></div></section>
+    <section class="panel span-5"><h2>Relative-value pairs</h2><p class="hint">Receive the country whose policy looks too tight, pay the one that looks too loose. Only legs where both models agree on the sign of the gap. Each country appears in at most two pairs. ${nbRef("4.5")}</p>
+      ${rv.length ? `<div class="tbl-wrap"><table><thead><tr><th>Trade</th><th class="num">z spread</th><th class="num">Gap spread</th><th class="num">Receive gap</th><th class="num">Pay gap</th></tr></thead><tbody>${rv.map(p => `<tr><td>Receive ${ccTag(p.receive)} / pay ${ccTag(p.pay)}</td><td class="num">${p.z.toFixed(2)}</td><td class="num">${sbp(p.gap)}</td><td class="num ${cls(p.ga)}">${sbp(p.ga)}</td><td class="num ${cls(p.gb)}">${sbp(p.gb)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="empty">No qualifying pairs.</p>'}</section>
+    <section class="panel span-7"><h2>Carry vs valuation</h2><p class="hint">Real policy rate against the REER's deviation from its 5-year average. Top-left is high carry with cheap FX; bottom-right is low carry with rich FX. Dashed line = median real rate. ${nbRef("3")}</p>
+      <div class="legend"><span><i class="box" style="background:var(--ridge)"></i>LatAm</span><span><i class="box" style="background:var(--rf)"></i>CEEMEA</span><span><i class="box" style="background:var(--ens)"></i>Asia</span></div><div id="x_sc" class="chart tall"></div></section>
+    <section class="panel span-5"><h2>Vulnerability scorecard</h2><p class="hint">Where hikes or a dollar shock hurt most. Score = average cross-country z-score of the available inputs (higher = more vulnerable). BIS covers USD credit for 9 countries only. ${nbRef("3")}</p><div class="tbl-wrap" id="x_v"></div></section>
+    <section class="panel span-12"><h2>Fed beta</h2><p class="hint">bp of 6-month EM policy move per 100bp of Fed move, since ${META.start_date.slice(0, 4)} and over the last 10 years. ${nbRef("4.6")}</p><div class="legend"><span><i class="box" style="background:var(--axis)"></i>Since ${META.start_date.slice(0, 4)}</span><span><i class="box" style="background:var(--ridge)"></i>Last 10 years</span></div><div id="x_fb" class="chart short"></div></section>
+  </div>`;
+  const g = md_.map(c => ({ c, g: gapOf(NOW[c]), z: zOf(NOW[c]), r: NOW[c].gap_ridge, f: NOW[c].gap_rf })).sort((a, b) => a.g - b.g);
+  chart("x_gap", { tooltip: tip({ axisPointer: { type: "shadow" }, formatter: ps => { const x = g[ps[0].dataIndex]; return `${ccTag(x.c)}<b>${esc(name(x.c))}</b><br>${MODEL_LABEL[S.model]} gap <b>${sbp(x.g)}</b> (z ${sgn(x.z)})<br>${dot(css("--ridge"))}Ridge ${sbp(x.r)}<br>${dot(css("--rf"))}RF ${sbp(x.f)}`; } }),
+    grid: { left: 92, right: 20, top: 6, bottom: 24 }, yAxis: { type: "category", data: g.map(x => x.c), ...axisBase(), splitLine: { show: false }, axisLabel: { ...axisBase().axisLabel, formatter: (v, i) => `${v}  z ${sgn(g[i].z)}` } },
+    xAxis: { type: "value", ...axisBase(), axisLabel: { ...axisBase().axisLabel, formatter: v => v + "bp" } },
+    series: [{ type: "bar", data: g.map(x => ({ value: Math.round(x.g), itemStyle: { color: x.g > 0 ? css("--hike") : css("--cut"), borderRadius: 3 } })), barWidth: "55%" },
+             { type: "scatter", name: "Ridge", data: g.map(x => Math.round(x.r)), symbolSize: 9, itemStyle: { color: css("--ridge"), borderColor: css("--surface"), borderWidth: 2 }, z: 4 },
+             { type: "scatter", name: "Random forest", data: g.map(x => Math.round(x.f)), symbol: "diamond", symbolSize: 10, itemStyle: { color: css("--rf"), borderColor: css("--surface"), borderWidth: 2 }, z: 4 }] });
+  const regionColor = { LatAm: css("--ridge"), CEEMEA: css("--rf"), Asia: css("--ens") };
+  const pts = vis.map(c => ({ c, x: C[c].latest.reer_dev, y: C[c].latest.real_rate, r: C[c].region })).filter(p => nz(p.x) && nz(p.y));
+  const medY = [...pts.map(p => p.y)].sort((a, b) => a - b)[Math.floor(pts.length / 2)];
+  chart("x_sc", { tooltip: { trigger: "item", backgroundColor: css("--surface"), borderColor: css("--line"), textStyle: { color: css("--ink") }, formatter: p => `${ccTag(p.data.c)}<b>${esc(name(p.data.c))}</b><br>Real rate ${pct(p.data.value[1])}<br>REER ${sgn(p.data.value[0])}% vs 5y avg` },
+    grid: { left: 48, right: 34, top: 34, bottom: 44 },
+    xAxis: { type: "value", name: "REER vs 5y average, % (+ = rich)", nameLocation: "middle", nameGap: 28, nameTextStyle: { color: css("--muted"), fontSize: 11 }, ...axisBase() },
+    yAxis: { type: "value", name: "Real rate, %", nameTextStyle: { color: css("--muted"), fontSize: 11 }, ...axisBase() },
+    series: Object.keys(regionColor).map(rg => ({ type: "scatter", name: rg, symbolSize: 13, itemStyle: { color: regionColor[rg], borderColor: css("--surface"), borderWidth: 2 },
+      data: pts.filter(p => p.r === rg).map(p => ({ value: [p.x, p.y], c: p.c })), label: { show: true, formatter: p => p.data.c, position: "right", color: css("--ink"), fontSize: 11, fontFamily: css("--f-mono") },
+      markLine: rg === "LatAm" ? { silent: true, symbol: "none", lineStyle: { color: css("--axis"), type: "dashed" }, label: { show: false }, data: [{ xAxis: 0 }, { yAxis: medY }] } : undefined })) });
+  const vr = vis.map(c => ({ c, ...C[c].vuln })).sort((a, b) => (b.vulnerability_score ?? -9) - (a.vulnerability_score ?? -9));
+  const col = (v, lo, hi) => !nz(v) ? "transparent" : `color-mix(in srgb, ${v > 0 ? "var(--hike)" : "var(--cut)"} ${Math.min(Math.abs(v) / hi * 38, 38)}%, transparent)`;
+  const zs = k => { const a = vr.map(r => r[k]).filter(nz), mu = avg(a), sd = Math.sqrt(avg(a.map(x => (x - mu) ** 2))) || 1; return v => nz(v) ? (v - mu) / sd : null; };
+  const zd = zs("dsr"), zc = zs("credit_gap"), zu = zs("usd_credit_yoy"), zr = zs("reer_dev");
+  $("#x_v").innerHTML = `<table><thead><tr><th>Country</th><th class="num">Score</th><th class="num">DSR %</th><th class="num">Credit gap</th><th class="num">USD credit</th><th class="num">REER</th></tr></thead><tbody>${vr.map(r => `<tr class="click" data-c="${r.c}"><td>${ccTag(r.c)}</td><td class="num" style="background:${col(r.vulnerability_score, 0, 1.5)}">${sgn(r.vulnerability_score, 2)}</td><td class="num" style="background:${col(zd(r.dsr), 0, 2.5)}">${nz(r.dsr) ? r.dsr.toFixed(1) : "n/a"}</td><td class="num" style="background:${col(zc(r.credit_gap), 0, 2.5)}">${nz(r.credit_gap) ? sgn(r.credit_gap) : "n/a"}</td><td class="num" style="background:${col(zu(r.usd_credit_yoy), 0, 2.5)}">${nz(r.usd_credit_yoy) ? sgn(r.usd_credit_yoy) + "%" : "n/a"}</td><td class="num" style="background:${col(zr(r.reer_dev), 0, 2.5)}">${sgn(r.reer_dev)}%</td></tr>`).join("")}</tbody></table>`;
+  const fb = vis.map(c => ({ c, a: C[c].fed_beta.full, b: C[c].fed_beta.last_10y })).sort((x, y) => (y.b ?? 0) - (x.b ?? 0));
+  chart("x_fb", { tooltip: tip({ axisPointer: { type: "shadow" }, formatter: ps => `${ccTag(fb[ps[0].dataIndex].c)}<b>${esc(name(fb[ps[0].dataIndex].c))}</b><br>${ps.map(p => `${dot(p.color)}${p.seriesName}: ${f0(p.value)}bp per 100bp`).join("<br>")}` }),
+    grid: { left: 40, right: 14, top: 10, bottom: 26 }, xAxis: { type: "category", data: fb.map(x => x.c), ...axisBase(), splitLine: { show: false } },
+    yAxis: { type: "value", ...axisBase(), axisLabel: { ...axisBase().axisLabel, formatter: v => v + "bp" } },
+    series: [{ name: `Since ${META.start_date.slice(0, 4)}`, type: "bar", data: fb.map(x => x.a), itemStyle: { color: css("--axis"), borderRadius: [3, 3, 0, 0] }, barWidth: 9 },
+             { name: "Last 10 years", type: "bar", data: fb.map(x => x.b), itemStyle: { color: css("--ridge"), borderRadius: [3, 3, 0, 0] }, barWidth: 9 }] });
+}
+
+/* ---------- Scenarios ---------- */
+const presetToSliders = sh => ({ fed: Math.round(((sh.fed ?? sh.fed_chg6 ?? 0) * 100) / 50) * 50, usd: Math.round((sh.fx_6m ?? sh.usd_6m ?? 0) / 5) * 5, cpi: Math.round(sh.cpi_yoy ?? sh.cpi_6m_ann ?? 0) });
+const slidersToShock = s => { const o = {}; if (s.fed) { o.fed = s.fed / 100; o.fed_chg6 = s.fed / 100; } if (s.usd) { o.fx_6m = s.usd; o.usd_6m = s.usd; } if (s.cpi) { o.cpi_yoy = s.cpi; o.cpi_6m_ann = s.cpi; o.cpi_chg12 = s.cpi; } return o; };
+function scenDelta(c, s) {
+  const sh = slidersToShock(s); let ridge = 0;
+  for (const [k, v] of Object.entries(sh)) ridge += (D.ridge_sens[k] || 0) * v * 100;
+  const G = D.grid, gi = G.fed.indexOf(s.fed), gj = G.usd.indexOf(s.usd), gk = G.cpi.indexOf(s.cpi);
+  const rf = gi >= 0 && gj >= 0 && gk >= 0 ? C[c].rf_grid[gi][gj][gk] : null;
+  return { ridge, rf, ens: nz(rf) ? (ridge + rf) / 2 : null };
+}
+function rScen(m) {
+  const presets = Object.assign({}, META.scenarios, Object.fromEntries(S.customScen.map(x => [x.name, x.shock])));
+  const sc = state.scen;
+  m.innerHTML = `<div class="grid">
+    <section class="panel span-4"><h2>Build a shock</h2><p class="hint">Applied to today's inputs and run through both fair-value models. Ridge is computed exactly in your browser; the random forest is read from a response grid precomputed in the notebook. ${nbRef("4.6")}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px">${Object.keys(presets).map(k => `<button class="btn" data-preset="${esc(k)}">${esc(k)}</button>`).join("")}</div>
+      <div class="field"><label for="s_fed">Fed policy rate</label><div class="row"><input type="range" id="s_fed" min="-200" max="200" step="50" value="${sc.fed}"><span class="num" style="font-family:var(--f-mono);width:70px;text-align:right" id="v_fed">${sbp(sc.fed)}</span></div><div class="help">Shifts the Fed level and its 6m change</div></div>
+      <div class="field" style="margin-top:12px"><label for="s_usd">USD vs EM FX</label><div class="row"><input type="range" id="s_usd" min="-20" max="20" step="5" value="${sc.usd}"><span style="font-family:var(--f-mono);width:70px;text-align:right" id="v_usd">${sgn(sc.usd, 0)}%</span></div><div class="help">+ = dollar stronger, EM currencies weaker over 6m</div></div>
+      <div class="field" style="margin-top:12px"><label for="s_cpi">Global inflation</label><div class="row"><input type="range" id="s_cpi" min="-2" max="2" step="1" value="${sc.cpi}"><span style="font-family:var(--f-mono);width:70px;text-align:right" id="v_cpi">${sgn(sc.cpi, 0)}pp</span></div><div class="help">Applied to CPI YoY, momentum and 12m change</div></div>
+      <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><input type="text" id="s_name" placeholder="Name this scenario" aria-label="Scenario name" style="flex:1;min-width:140px"><button class="btn primary" id="s_save">Add to config</button></div>
+      <p class="help small muted" style="margin-top:6px">Saved scenarios appear in the Settings config cell for the next notebook run.</p></section>
+    <section class="panel span-8"><h2>Change in fair value</h2><p class="hint" id="s_desc"></p><div class="legend"><span><i class="box" style="background:var(--ridge)"></i>Ridge</span><span><i class="box" style="background:var(--rf)"></i>Random forest</span><span><i class="box" style="background:var(--ens);border-radius:50%"></i>Ensemble</span></div><div id="s_chart" class="chart tall"></div></section>
+    <section class="panel span-12"><h2>Scenario table</h2><p class="hint">How the shock changes each country's fair value and its gap, using the ${MODEL_LABEL[S.model].toLowerCase()} model. A gap that flips sign would change the trade.</p><div class="tbl-wrap" id="s_tbl"></div></section></div>`;
+  const draw = () => {
+    disposeCharts();
+    $("#v_fed").textContent = sbp(sc.fed); $("#v_usd").textContent = sgn(sc.usd, 0) + "%"; $("#v_cpi").textContent = sgn(sc.cpi, 0) + "pp";
+    $("#s_desc").textContent = `Fed ${sbp(sc.fed)}, USD ${sgn(sc.usd, 0)}%, inflation ${sgn(sc.cpi, 0)}pp. All else held at ${META.as_of} values.`;
+    const rows = modelled().map(c => ({ c, ...scenDelta(c, sc), fv: NOW[c]["fv_" + S.model], gap: gapOf(NOW[c]), rate: NOW[c].rate })).sort((a, b) => (b[S.model] ?? 0) - (a[S.model] ?? 0));
+    chart("s_chart", { tooltip: tip({ axisPointer: { type: "shadow" }, formatter: ps => `${ccTag(rows[ps[0].dataIndex].c)}<b>${esc(name(rows[ps[0].dataIndex].c))}</b><br>${ps.map(p => `${dot(p.color)}${p.seriesName} ${sbp(p.value)}`).join("<br>")}` }),
+      grid: { left: 40, right: 20, top: 10, bottom: 26 }, xAxis: { type: "category", data: rows.map(r => r.c), ...axisBase(), splitLine: { show: false } },
+      yAxis: { type: "value", ...axisBase(), axisLabel: { ...axisBase().axisLabel, formatter: v => v + "bp" } },
+      series: [{ name: "Ridge", type: "bar", data: rows.map(r => Math.round(r.ridge)), itemStyle: { color: css("--ridge"), borderRadius: 2 }, barWidth: 9 },
+               { name: "Random forest", type: "bar", data: rows.map(r => r.rf), itemStyle: { color: css("--rf"), borderRadius: 2 }, barWidth: 9 },
+               { name: "Ensemble", type: "scatter", data: rows.map(r => nz(r.ens) ? Math.round(r.ens) : null), symbolSize: 9, itemStyle: { color: css("--ens"), borderColor: css("--surface"), borderWidth: 2 }, z: 5 }] });
+    $("#s_tbl").innerHTML = `<table><thead><tr><th>Country</th><th class="num">Policy</th><th class="num">Fair value now</th><th class="num">Δ Ridge</th><th class="num">Δ RF</th><th class="num">Δ Ensemble</th><th class="num">Fair value after</th><th class="num">Gap now</th><th class="num">Gap after</th></tr></thead><tbody>${rows.map(r => { const d = r[S.model] ?? 0, ga = r.gap - d; return `<tr class="click" data-c="${r.c}"><td>${ccTag(r.c)}${esc(name(r.c))}</td><td class="num">${pct(r.rate)}</td><td class="num">${pct(r.fv)}</td><td class="num ${cls(r.ridge)}">${sbp(r.ridge)}</td><td class="num ${cls(r.rf)}">${sbp(r.rf)}</td><td class="num ${cls(r.ens)}">${sbp(r.ens)}</td><td class="num">${pct(r.fv + d / 100)}</td><td class="num ${cls(r.gap)}">${sbp(r.gap)}</td><td class="num ${cls(ga)}">${sbp(ga)}${Math.sign(ga) !== Math.sign(r.gap) ? " ⇄" : ""}</td></tr>`; }).join("")}</tbody></table>`;
+    document.querySelectorAll("#s_tbl tr.click").forEach(tr => tr.addEventListener("click", () => go("country", tr.dataset.c)));
+  };
+  ["fed", "usd", "cpi"].forEach(k => $("#s_" + k).addEventListener("input", e => { sc[k] = +e.target.value; draw(); }));
+  m.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => { Object.assign(sc, presetToSliders(presets[b.dataset.preset])); ["fed", "usd", "cpi"].forEach(k => $("#s_" + k).value = sc[k]); draw(); }));
+  $("#s_save").addEventListener("click", () => {
+    const nm = $("#s_name").value.trim() || `Custom: Fed ${sbp(sc.fed)}, USD ${sgn(sc.usd, 0)}%, CPI ${sgn(sc.cpi, 0)}pp`;
+    S.customScen = S.customScen.filter(x => x.name !== nm).concat([{ name: nm, shock: slidersToShock(sc) }]); save(); toast(`Added "${nm}" to the config`); rScen(m);
+  });
+  draw();
+}
+
+/* ---------- Models ---------- */
+function rModels(m) {
+  const M = D.metrics, all = M.find(r => r.country === "ALL"), tr = D.track, trAll = tr.find(r => r.country === "ALL");
+  const near = D.sweep.reduce((a, b) => Math.abs(b.z_threshold - S.z) < Math.abs(a.z_threshold - S.z) ? b : a);
+  m.innerHTML = `<div class="tiles" style="margin-bottom:14px">
+      <div class="tile"><div class="k">Alert hit rate at |z| ≥ ${near.z_threshold}</div><div class="v">${f0(near.hit_rate * 100)}%</div><div class="d">vs ${f0(near.base_rate * 100)}% base · ${near.episodes} episodes</div></div>
+      <div class="tile"><div class="k">Avg move after an alert</div><div class="v">${sbp(trAll.avg_move_toward_fv_bp)}</div><div class="d">toward fair value over 6m, at |z| ≥ ${META.config.ALERT_Z}</div></div>
+      <div class="tile"><div class="k">Gap → next 6m move</div><div class="v">${all.gap_signal_corr.toFixed(2)}</div><div class="d">correlation, every month, all countries</div></div>
+      <div class="tile"><div class="k">Typical gap</div><div class="v">${f0(all.fv_mae_bp)}bp</div><div class="d">average |policy − fair value|, out of sample</div></div></div>
+    <div class="grid">
+      <section class="panel span-7"><h2>Alert threshold vs hit rate</h2><p class="hint">Share of gap alerts followed by a move of at least 25bp toward fair value within 6 months, against the base rate. The dashed marker is your current threshold. ${nbRef("4.3")}</p>
+        <div class="legend"><span><i style="background:var(--ens)"></i>Hit rate</span><span><i style="background:var(--muted)"></i>Base rate</span></div><div id="m_sw" class="chart tall"></div></section>
+      <section class="panel span-5"><h2>What drives Ridge</h2><p class="hint">bp change in fair value per one-standard-deviation move in each input. ${nbRef("4.4")}</p><div id="m_rc" class="chart tall"></div></section>
+      <section class="panel span-7"><h2>Track record at notebook threshold</h2><p class="hint">Gap alerts at |z| ≥ ${META.config.ALERT_Z}, ${META.config.GAP_MODEL} model. Avg move = bp toward fair value over the next 6 months. ${nbRef("4.3")}</p><div class="tbl-wrap"><table><thead><tr><th>Country</th><th class="num">Episodes</th><th class="num">Hit rate</th><th class="num">Base</th><th class="num">Avg move</th></tr></thead><tbody>${tr.map(r => `<tr><td>${r.country === "ALL" ? "<b>All</b>" : ccTag(r.country)}</td><td class="num">${f0(r.episodes)}</td><td class="num">${f0(r.hit_rate * 100)}%</td><td class="num">${f0(r.base_rate * 100)}%</td><td class="num ${cls(r.avg_move_toward_fv_bp)}">${sbp(r.avg_move_toward_fv_bp)}</td></tr>`).join("")}</tbody></table></div></section>
+      <section class="panel span-5"><h2>Fair-value accuracy</h2><p class="hint">Typical gap = average |policy − fair value|. Gap signal = correlation between the gap and the next 6 months' move toward fair value, every month. Positive means gaps tend to close. ${nbRef("4.3")}</p><div class="tbl-wrap"><table><thead><tr><th>Country</th><th class="num">Months</th><th class="num">Typical gap</th><th class="num">Gap signal</th></tr></thead><tbody>${M.map(r => `<tr><td>${r.country === "ALL" ? "<b>All</b>" : ccTag(r.country)}</td><td class="num">${f0(r.months)}</td><td class="num">${f0(r.fv_mae_bp)}bp</td><td class="num">${nz(r.gap_signal_corr) ? r.gap_signal_corr.toFixed(2) : "–"}</td></tr>`).join("")}</tbody></table></div></section></div>`;
+  const sw = D.sweep;
+  chart("m_sw", { tooltip: tip({ formatter: p => { const r = sw[p[0].dataIndex]; return `|z| ≥ ${r.z_threshold}: <b>${f0(r.hit_rate * 100)}%</b> hit vs ${f0(r.base_rate * 100)}% base<br>${r.episodes} episodes · avg move ${sbp(r.avg_move_bp)}`; } }),
+    grid: { left: 40, right: 14, top: 14, bottom: 30 }, xAxis: { type: "category", data: sw.map(r => r.z_threshold.toFixed(2)), ...axisBase(), splitLine: { show: false } },
+    yAxis: { type: "value", min: 0, max: 100, ...axisBase(), axisLabel: { ...axisBase().axisLabel, formatter: v => v + "%" } },
+    series: [{ name: "Hit rate", type: "line", data: sw.map(r => nz(r.hit_rate) ? +(r.hit_rate * 100).toFixed(1) : null), symbolSize: 8, lineStyle: { width: 2, color: css("--ens") }, itemStyle: { color: css("--ens") },
+               markLine: { silent: true, symbol: "none", lineStyle: { color: css("--accent"), type: "dashed" }, label: { formatter: "you", color: css("--accent") }, data: [{ xAxis: near.z_threshold.toFixed(2) }] } },
+             { name: "Base rate", type: "line", data: sw.map(r => nz(r.base_rate) ? +(r.base_rate * 100).toFixed(1) : null), showSymbol: false, lineStyle: { width: 1.5, type: "dashed", color: css("--muted") }, itemStyle: { color: css("--muted") } }] });
+  const rc = Object.entries(D.ridge_std);
+  chart("m_rc", { tooltip: tip({ axisPointer: { type: "shadow" }, valueFormatter: v => sbp(v) }), grid: { left: 90, right: 18, top: 6, bottom: 24 },
+    yAxis: { type: "category", data: rc.map(r => r[0]), ...axisBase(), splitLine: { show: false } }, xAxis: { type: "value", ...axisBase(), axisLabel: { ...axisBase().axisLabel, formatter: v => v + "bp" } },
+    series: [{ name: "bp per 1 s.d.", type: "bar", data: rc.map(r => ({ value: r[1], itemStyle: { color: r[1] > 0 ? css("--hike") : css("--cut"), borderRadius: 2 } })), barWidth: 10 }] });
+}
+
+/* ---------- Data health ---------- */
+function rHealth(m) {
+  const H = D.health, fr = H.fresh.filter(r => !S.hidden.includes(r.country)).sort((a, b) => b.months_behind - a.months_behind);
+  const yrCol = y => !nz(y) ? "transparent" : `color-mix(in srgb, var(--accent) ${y <= 2000 ? 34 : y <= 2005 ? 24 : y <= 2010 ? 14 : 7}%, transparent)`;
+  m.innerHTML = `<div class="grid">
+    <section class="panel span-5"><h2>Fetch log</h2><p class="hint">One call per BIS table. "cache" means the notebook ran from the files in data/raw. ${nbRef("2.1")}</p><div class="tbl-wrap"><table><thead><tr><th>Table</th><th>Dataflow</th><th>Source</th><th class="num">Rows</th><th>Fetched</th></tr></thead><tbody>${H.fetch.map(f => `<tr><td>${esc(f.table)}</td><td class="num" style="text-align:left">${esc(f.dataflow)}</td><td><span class="status ${f.source === "api" ? "" : "new"}">${esc(f.source)}</span></td><td class="num">${f0(f.rows)}</td><td class="small">${esc(f.fetched_at)}</td></tr>`).join("")}</tbody></table></div></section>
+    <section class="panel span-7"><h2>Freshness</h2><p class="hint">Last observation of each series against that table's latest period. Stale series raise an Info alert. ${nbRef("2.3")}</p><div class="tbl-wrap" style="max-height:340px;overflow-y:auto"><table><thead><tr><th>Country</th><th>Series</th><th>Freq</th><th class="num">Last</th><th class="num">Behind</th><th>Status</th></tr></thead><tbody>${fr.map(f => `<tr><td>${ccTag(f.country)}</td><td>${esc(f.variable)}</td><td>${f.frequency}</td><td class="num">${esc(f.last_obs)}</td><td class="num">${f.months_behind}m</td><td><span class="sev ${f.status === "Stale" ? "Serious" : f.status === "Lagging" ? "Warning" : "Info"}"><i></i>${esc(f.status)}</span></td></tr>`).join("")}</tbody></table></div></section>
+    <section class="panel span-7"><h2>Coverage</h2><p class="hint">First year each series is available from the ${META.start_date.slice(0, 4)} panel start. Darker = longer history; n/a = BIS has no series for that country.</p><div class="tbl-wrap"><table class="cov"><thead><tr><th>Country</th>${H.coverage.vars.map(v => `<th class="num">${esc(v)}</th>`).join("")}</tr></thead><tbody>${Object.entries(H.coverage.rows).filter(([c]) => !S.hidden.includes(c)).map(([c, ys]) => `<tr><td>${ccTag(c)}${esc(name(c))}</td>${ys.map(y => `<td class="cell" style="background:${yrCol(y)}">${nz(y) ? y : '<span class="muted">n/a</span>'}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>
+    <section class="panel span-5"><h2>Data dictionary</h2><div class="tbl-wrap" style="max-height:460px;overflow-y:auto"><table><thead><tr><th>Variable</th><th>Source</th><th>Lag</th><th>Unit</th></tr></thead><tbody>${H.dictionary.map(d => `<tr><td><b>${esc(d.variable)}</b><br><span class="small muted">${esc(d.description)}</span></td><td class="small">${esc(d.source)}</td><td class="num">${d.lag_months}m</td><td class="small">${esc(d.unit)}</td></tr>`).join("")}</tbody></table></div></section></div>`;
+}
+
+/* ---------- Settings ---------- */
+function pyDict(o, indent = 0) {
+  const items = Object.entries(o).map(([k, v]) => `"${k}": "${String(v).replace(/"/g, "")}"`), lines = [];
+  for (let i = 0; i < items.length; i += 4) lines.push(items.slice(i, i + 4).join(", "));
+  return "{" + lines.join(",\n" + " ".repeat(indent + 1)) + "}";
+}
+function configCell() {
+  const mc = {}, co = {};
+  ORDER.forEach(c => { if (S.hidden.includes(c)) return; (C[c].modelled ? mc : co)[c] = C[c].name; });
+  S.extra.forEach(x => { (x.modelled ? mc : co)[x.code] = x.name; });
+  const scen = Object.assign({}, META.scenarios, Object.fromEntries(S.customScen.map(x => [x.name, x.shock])));
+  const fmtShock = sh => "{" + Object.entries(sh).map(([k, v]) => `"${k}": ${(+v).toFixed(1)}`).join(", ") + "}";
+  return `# generated by the dashboard Settings tab: paste over the config cell in section 1 and re-run the notebook
+MODEL_COUNTRIES = ${pyDict(mc, 18)}
+CHART_ONLY = ${pyDict(co, 13)}
+ANCHOR = ${pyDict(META.anchor)}
+
+START_DATE = "${META.start_date}"
+WALK_FORWARD_START = "${S.wfStart}"
+GAP_MODEL = "${S.model}"
+
+ALERT_Z = ${(+S.z).toFixed(2)}
+ALERT_Z_CRITICAL = ${(+S.zc).toFixed(2)}
+DISAGREE_BP = ${Math.round(S.dis)}
+REER_Z = ${(+S.reerz).toFixed(2)}
+CPI_Z = ${(+S.cpiz).toFixed(2)}
+
+SCENARIOS = {
+${Object.entries(scen).map(([k, v]) => `    "${k.replace(/"/g, "")}": ${fmtShock(v)},`).join("\n")}
+}
+
+REFRESH_DATA = ${S.refresh ? "True" : "False"}
+USE_LLM = ${S.useLLM ? "True" : "False"}
+LLM_MODEL = "${META.llm_model}"
+PROJECT_DIR = "${META.project_dir}"`;
+}
+function rSettings(m) {
+  const regions = ["LatAm", "CEEMEA", "Asia", "Other"];
+  const live = alertsFor(NOW).length;
+  const nearSweep = z => D.sweep.reduce((a, b) => Math.abs(b.z_threshold - z) < Math.abs(a.z_threshold - z) ? b : a);
+  const ns = nearSweep(S.z);
+  const num = (id, label, val, step, help, min, max) => `<div class="field"><label for="${id}">${label}</label><div class="row"><input type="range" id="${id}_r" min="${min}" max="${max}" step="${step}" value="${val}" aria-label="${label}"><input type="number" id="${id}" value="${val}" step="${step}" min="${min}" max="${max}"></div><div class="help">${help}</div></div>`;
+  m.innerHTML = `<div class="grid">
+    <section class="panel span-7"><h2>Live settings</h2><p class="hint">These apply immediately across the dashboard and are saved in this browser. Every value mirrors a variable in the notebook's config cell (section 1).</p>
+      <div class="field"><label>Fair-value model <span class="muted">· GAP_MODEL</span></label><div class="seg" role="group" aria-label="Fair-value model">${Object.entries(MODEL_LABEL).map(([k, l]) => `<button aria-pressed="${S.model === k}" data-model="${k}">${l}</button>`).join("")}</div><div class="help">Drives gaps, z-scores, alerts, RV pairs and the scenario table.</div></div>
+      <div class="form-grid" style="margin-top:16px">
+        ${num("z", "Gap alert |z| · ALERT_Z", S.z, 0.25, `Historically ${f0(ns.hit_rate * 100)}% hit vs ${f0(ns.base_rate * 100)}% base (${ns.episodes} episodes at ${ns.z_threshold}).`, 0.5, 4)}
+        ${num("zc", "Critical |z| · ALERT_Z_CRITICAL", S.zc, 0.25, "Gap alerts at or above this are critical.", 0.5, 5)}
+        ${num("dis", "Model disagreement · DISAGREE_BP", S.dis, 10, "Warn when Ridge and RF fair values are this many bp apart.", 20, 500)}
+        ${num("reerz", "REER valuation |z| · REER_Z", S.reerz, 0.25, "Real exchange rate extreme vs its own history.", 0.5, 5)}
+        ${num("cpiz", "Inflation momentum |z| · CPI_Z", S.cpiz, 0.25, "6m annualised CPI vs its trailing 3-year range.", 0.5, 5)}
+      </div>
+      <p class="small" style="margin-top:14px"><b id="livecount" style="font-family:var(--f-mono)">${live}</b> rule-based alerts active at these settings (excluding stale-data notices).</p>
+      <h2 style="margin-top:18px">Countries shown</h2><p class="hint">Hide a country from every view. Hidden countries are left out of the generated config.</p>
+      ${regions.map(rg => { const cs = ORDER.filter(c => C[c].region === rg); return cs.length ? `<div class="region-h">${rg}</div><div class="cbox-grid">${cs.map(c => `<label class="cbox"><input type="checkbox" data-cty="${c}" ${S.hidden.includes(c) ? "" : "checked"}>${ccTag(c)}${esc(name(c))}${C[c].modelled ? "" : ' <span class="muted small">chart-only</span>'}</label>`).join("")}</div>` : ""; }).join("")}
+      <h2 style="margin-top:18px">Next notebook run</h2><p class="hint">These need a re-run (new data or a refit), so they only change the generated config.</p>
+      <div class="form-grid">
+        <div class="field"><label for="x_code">Add a country (BIS code)</label><div class="row"><input type="text" id="x_code" placeholder="RO" maxlength="2" style="width:64px;text-transform:uppercase"><input type="text" id="x_name" placeholder="Romania" style="flex:1;min-width:0"></div>
+          <div class="row" style="margin-top:6px"><label class="cbox" style="font-size:12.5px"><input type="checkbox" id="x_mod" checked>Model it</label><button class="btn" id="x_add">Add</button></div>
+          <div class="help">${S.extra.length ? "Added: " + S.extra.map(x => `${esc(x.code)} ${esc(x.name)}${x.modelled ? "" : " (chart-only)"} <button class="chip" data-rmx="${esc(x.code)}" aria-label="Remove ${esc(x.code)}">×</button>`).join(" ") : "The notebook's coverage check moves it to chart-only if BIS lacks a core input."}</div></div>
+        <div class="field"><label for="x_wf">Walk-forward start</label><input type="text" id="x_wf" value="${esc(S.wfStart)}" placeholder="2012-01" style="width:110px"></div>
+        <div class="field"><label>Options</label><label class="cbox"><input type="checkbox" id="x_refresh" ${S.refresh ? "checked" : ""}>Refresh data from the BIS API</label><label class="cbox"><input type="checkbox" id="x_llm" ${S.useLLM ? "checked" : ""}>Claude writes the morning note</label></div>
+      </div>
+      ${S.customScen.length ? `<div class="help" style="margin-top:10px">Custom scenarios: ${S.customScen.map(x => `${esc(x.name)} <button class="chip" data-rms="${esc(x.name)}" aria-label="Remove scenario">×</button>`).join(" ")}</div>` : ""}
+      <div style="display:flex;gap:8px;margin-top:18px"><button class="btn" id="reset">Reset to notebook defaults</button></div></section>
+    <section class="panel span-5"><h2>Notebook config cell</h2><p class="hint">Copy this over the config cell in section 1 of <code>bis_em_rates_monitor.ipynb</code> and re-run to make these settings the defaults, including for the morning note.</p>
+      <div style="display:flex;gap:8px;margin-bottom:8px"><button class="btn primary" id="copy">Copy config</button></div>
+      <label for="cfg" class="muted small">Generated Python</label><textarea class="code" id="cfg" readonly spellcheck="false" wrap="off"></textarea></section></div>`;
+  const refresh = () => { $("#cfg").value = configCell(); $("#livecount").textContent = alertsFor(NOW).length; header(); };
+  refresh();
+  m.querySelectorAll("[data-model]").forEach(b => b.addEventListener("click", () => { S.model = b.dataset.model; save(); rSettings(m); header(); }));
+  ["z", "zc", "dis", "reerz", "cpiz"].forEach(k => {
+    const box = $("#" + k), rng = $("#" + k + "_r");
+    const set = v => { if (v === "" || Number.isNaN(+v)) return; S[k] = +v; box.value = v; rng.value = v; save(); refresh(); if (k === "z") { const n = nearSweep(S.z); box.closest(".field").querySelector(".help").textContent = `Historically ${f0(n.hit_rate * 100)}% hit vs ${f0(n.base_rate * 100)}% base (${n.episodes} episodes at ${n.z_threshold}).`; } };
+    box.addEventListener("input", e => set(e.target.value)); rng.addEventListener("input", e => set(e.target.value));
+  });
+  m.querySelectorAll("[data-cty]").forEach(cb => cb.addEventListener("change", () => { const c = cb.dataset.cty; S.hidden = cb.checked ? S.hidden.filter(x => x !== c) : [...new Set([...S.hidden, c])]; save(); refresh(); }));
+  $("#x_add").addEventListener("click", () => {
+    const code = $("#x_code").value.trim().toUpperCase(), nm = $("#x_name").value.trim();
+    if (!/^[A-Z]{2}$/.test(code) || !nm) { toast("Enter a two-letter BIS country code and a name"); return; }
+    if (C[code] || code === "US") { toast(`${code} is already in the universe`); return; }
+    S.extra = S.extra.filter(x => x.code !== code).concat([{ code, name: nm, modelled: $("#x_mod").checked }]); save(); rSettings(m);
+  });
+  m.querySelectorAll("[data-rmx]").forEach(b => b.addEventListener("click", () => { S.extra = S.extra.filter(x => x.code !== b.dataset.rmx); save(); rSettings(m); }));
+  m.querySelectorAll("[data-rms]").forEach(b => b.addEventListener("click", () => { S.customScen = S.customScen.filter(x => x.name !== b.dataset.rms); save(); rSettings(m); }));
+  $("#x_wf").addEventListener("input", e => { if (/^\d{4}-\d{2}$/.test(e.target.value)) { S.wfStart = e.target.value; save(); refresh(); } });
+  $("#x_refresh").addEventListener("change", e => { S.refresh = e.target.checked; save(); refresh(); });
+  $("#x_llm").addEventListener("change", e => { S.useLLM = e.target.checked; save(); refresh(); });
+  $("#reset").addEventListener("click", () => { S = Object.assign({}, DEF, { hidden: [], extra: [], customScen: [] }); save(); toast("Settings reset to the notebook defaults"); rSettings(m); });
+  $("#copy").addEventListener("click", async () => {
+    const ta = $("#cfg");
+    try { await navigator.clipboard.writeText(ta.value); toast("Config copied"); }
+    catch (e) { ta.focus(); ta.select(); toast("Press Ctrl/Cmd+C to copy the selected config"); }
+  });
+}
+
+/* ---------- boot ---------- */
+(() => {
+  const h = (location.hash || "").slice(1).split("/");
+  const tab = TABS.some(t => t[0] === h[0]) ? h[0] : "overview";
+  go(tab, h[1] && C[h[1]] ? h[1] : null);
+  const rerender = () => render();
+  try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", rerender); } catch (e) {}
+  new MutationObserver(rerender).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+})();
+</script>

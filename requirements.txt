@@ -1,0 +1,12 @@
+# Versions the notebook was tested with (Python 3.12)
+numpy==2.1.2
+pandas==2.2.3
+scikit-learn==1.5.2
+matplotlib==3.9.2
+requests==2.32.3
+jupyterlab
+ipykernel
+nbconvert
+
+# optional: lets Claude write the morning note (USE_LLM = True in the config cell)
+# anthropic

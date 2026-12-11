@@ -1,0 +1,16 @@
+variable,source,frequency,lag_months,unit,description
+rate,WS_CBPOL,M,0,%,"Central bank policy rate, end of month. China = BIS's chosen PBoC benchmark series"
+cpi_yoy,WS_LONG_CPI/771,M,1,% YoY,Headline CPI inflation
+cpi_6m_ann,WS_LONG_CPI/628,M,1,% ann.,6-month annualised change in the CPI index (NSA)
+cpi_chg12,derived,M,1,pp,12-month change in CPI YoY
+real_rate,derived,M,0,%,Policy rate minus latest known CPI YoY
+fx_6m,WS_XRU,M,0,%,6-month % change in local currency per USD (+ = weaker)
+reer_dev,"WS_EER (R, broad)",M,1,%,Real effective exchange rate vs its 5-year average (+ = rich)
+usd_6m,"WS_EER (US, N, broad)",M,1,%,6-month % change in the broad dollar (US NEER)
+fed,WS_CBPOL (US),M,0,%,Fed funds target (BIS series)
+fed_chg6,derived,M,0,pp,6-month change in the Fed rate
+credit_gap,WS_CREDIT_GAP,Q,6,pp of GDP,"Credit-to-GDP gap, total credit to private non-financial sector"
+dsr,WS_DSR,Q,6,% of income,"Debt service ratio, private non-financial sector"
+usd_credit_yoy,WS_GLI,Q,6,% YoY,"USD credit to non-banks, growth"
+usd_credit_bn,WS_GLI,Q,6,USD bn,"USD credit to non-banks, stock"
+rate_fwd6,derived,M,0,bp,Policy-rate change over the next 6 months (scores the alert track record)

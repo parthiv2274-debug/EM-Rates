@@ -1,0 +1,1005 @@
+country,severity,rule,detail,date
+BR,Warning,Models disagree,Ridge 11.08% vs RF 8.82% (+226bp apart): treat the fair value with care,2014-01
+CO,Warning,Models disagree,Ridge 2.14% vs RF 3.99% (-185bp apart): treat the fair value with care,2014-01
+CZ,Warning,FX valuation extreme,"REER -7.9% vs 5y average (z -2.5): cheap, constrains cuts",2014-01
+IN,Warning,FX valuation extreme,"REER -8.0% vs 5y average (z -2.1): cheap, constrains cuts",2014-01
+KR,Warning,Models disagree,Ridge 1.99% vs RF 3.96% (-198bp apart): treat the fair value with care,2014-01
+BR,Warning,Models disagree,Ridge 11.00% vs RF 8.50% (+250bp apart): treat the fair value with care,2014-02
+CO,Warning,Models disagree,Ridge 2.20% vs RF 3.99% (-179bp apart): treat the fair value with care,2014-02
+CZ,Warning,Models disagree,Ridge -0.69% vs RF 1.19% (-187bp apart): treat the fair value with care,2014-02
+CZ,Warning,FX valuation extreme,"REER -7.2% vs 5y average (z -2.3): cheap, constrains cuts",2014-02
+IN,Warning,FX valuation extreme,"REER -8.7% vs 5y average (z -2.2): cheap, constrains cuts",2014-02
+KR,Warning,Models disagree,Ridge 2.01% vs RF 3.94% (-192bp apart): treat the fair value with care,2014-02
+MY,Warning,Inflation momentum breakout,6m annualised CPI 4.9% vs YoY 3.4% (z +2.3),2014-02
+BR,Warning,Models disagree,Ridge 11.15% vs RF 8.48% (+267bp apart): treat the fair value with care,2014-03
+CO,Warning,Models disagree,Ridge 2.19% vs RF 3.99% (-180bp apart): treat the fair value with care,2014-03
+CZ,Warning,Models disagree,Ridge -0.72% vs RF 0.99% (-171bp apart): treat the fair value with care,2014-03
+CZ,Warning,FX valuation extreme,"REER -7.1% vs 5y average (z -2.2): cheap, constrains cuts",2014-03
+IN,Warning,FX valuation extreme,"REER -9.1% vs 5y average (z -2.3): cheap, constrains cuts",2014-03
+KR,Warning,Models disagree,Ridge 1.96% vs RF 3.99% (-203bp apart): treat the fair value with care,2014-03
+MY,Warning,Inflation momentum breakout,6m annualised CPI 5.3% vs YoY 3.5% (z +2.5),2014-03
+BR,Warning,Models disagree,Ridge 11.47% vs RF 8.91% (+256bp apart): treat the fair value with care,2014-04
+CO,Warning,Models disagree,Ridge 2.30% vs RF 3.93% (-163bp apart): treat the fair value with care,2014-04
+ZA,Warning,Inflation momentum breakout,6m annualised CPI 8.1% vs YoY 6.1% (z +2.2),2014-04
+CZ,Warning,Models disagree,Ridge -0.69% vs RF 0.89% (-158bp apart): treat the fair value with care,2014-04
+CZ,Warning,FX valuation extreme,"REER -6.8% vs 5y average (z -2.2): cheap, constrains cuts",2014-04
+KR,Warning,Models disagree,Ridge 2.04% vs RF 3.85% (-180bp apart): treat the fair value with care,2014-04
+BR,Warning,Models disagree,Ridge 11.56% vs RF 8.92% (+264bp apart): treat the fair value with care,2014-05
+CL,Warning,Models disagree,Ridge 3.76% vs RF 5.70% (-194bp apart): treat the fair value with care,2014-05
+CL,Warning,Inflation momentum breakout,6m annualised CPI 6.4% vs YoY 5.0% (z +2.3),2014-05
+ZA,Warning,Inflation momentum breakout,6m annualised CPI 8.0% vs YoY 6.1% (z +2.0),2014-05
+CZ,Warning,Models disagree,Ridge -0.77% vs RF 0.87% (-164bp apart): treat the fair value with care,2014-05
+CZ,Warning,FX valuation extreme,"REER -7.2% vs 5y average (z -2.2): cheap, constrains cuts",2014-05
+KR,Warning,Models disagree,Ridge 2.18% vs RF 3.85% (-167bp apart): treat the fair value with care,2014-05
+BR,Warning,Models disagree,Ridge 11.68% vs RF 8.91% (+276bp apart): treat the fair value with care,2014-06
+CL,Warning,Models disagree,Ridge 3.89% vs RF 6.63% (-274bp apart): treat the fair value with care,2014-06
+CL,Warning,Inflation momentum breakout,6m annualised CPI 6.3% vs YoY 5.4% (z +2.0),2014-06
+CO,Warning,Inflation momentum breakout,6m annualised CPI 5.6% vs YoY 2.9% (z +2.1),2014-06
+CZ,Warning,Models disagree,Ridge -0.71% vs RF 0.87% (-158bp apart): treat the fair value with care,2014-06
+CZ,Warning,FX valuation extreme,"REER -7.3% vs 5y average (z -2.2): cheap, constrains cuts",2014-06
+KR,Warning,Models disagree,Ridge 2.23% vs RF 3.88% (-165bp apart): treat the fair value with care,2014-06
+BR,Warning,Models disagree,Ridge 11.69% vs RF 9.15% (+253bp apart): treat the fair value with care,2014-07
+CL,Warning,Models disagree,Ridge 3.78% vs RF 5.42% (-164bp apart): treat the fair value with care,2014-07
+ZA,Warning,Inflation momentum breakout,6m annualised CPI 8.7% vs YoY 6.8% (z +2.4),2014-07
+CZ,Warning,Models disagree,Ridge -0.88% vs RF 0.69% (-157bp apart): treat the fair value with care,2014-07
+CZ,Warning,FX valuation extreme,"REER -7.7% vs 5y average (z -2.2): cheap, constrains cuts",2014-07
+KR,Warning,Models disagree,Ridge 2.21% vs RF 3.88% (-167bp apart): treat the fair value with care,2014-07
+BR,Warning,Models disagree,Ridge 11.60% vs RF 9.11% (+248bp apart): treat the fair value with care,2014-08
+CL,Warning,Models disagree,Ridge 3.80% vs RF 5.42% (-162bp apart): treat the fair value with care,2014-08
+ZA,Warning,Inflation momentum breakout,6m annualised CPI 8.7% vs YoY 6.4% (z +2.2),2014-08
+CZ,Warning,FX valuation extreme,"REER -7.2% vs 5y average (z -2.1): cheap, constrains cuts",2014-08
+ID,Critical,Fair-value gap,"Policy +171bp vs fair value (z +3.3), too tight: cuts likely, receive",2014-08
+KR,Warning,Models disagree,Ridge 2.22% vs RF 3.87% (-165bp apart): treat the fair value with care,2014-08
+BR,Warning,Models disagree,Ridge 11.61% vs RF 9.15% (+246bp apart): treat the fair value with care,2014-09
+CL,Warning,Models disagree,Ridge 3.79% vs RF 5.46% (-167bp apart): treat the fair value with care,2014-09
+CZ,Warning,Models disagree,Ridge -0.64% vs RF 1.55% (-218bp apart): treat the fair value with care,2014-09
+CZ,Warning,FX valuation extreme,"REER -8.6% vs 5y average (z -2.2): cheap, constrains cuts",2014-09
+ID,Critical,Fair-value gap,"Policy +193bp vs fair value (z +3.3), too tight: cuts likely, receive",2014-09
+KR,Warning,Models disagree,Ridge 2.11% vs RF 3.88% (-177bp apart): treat the fair value with care,2014-09
+BR,Warning,Models disagree,Ridge 11.71% vs RF 9.76% (+195bp apart): treat the fair value with care,2014-10
+CL,Warning,Models disagree,Ridge 3.87% vs RF 6.32% (-244bp apart): treat the fair value with care,2014-10
+CZ,Warning,Models disagree,Ridge -0.64% vs RF 1.20% (-184bp apart): treat the fair value with care,2014-10
+CZ,Warning,FX valuation extreme,"REER -8.9% vs 5y average (z -2.3): cheap, constrains cuts",2014-10
+ID,Serious,Fair-value gap,"Policy +158bp vs fair value (z +2.4), too tight: cuts likely, receive",2014-10
+KR,Warning,Models disagree,Ridge 1.93% vs RF 3.84% (-191bp apart): treat the fair value with care,2014-10
+BR,Warning,Models disagree,Ridge 11.61% vs RF 9.56% (+204bp apart): treat the fair value with care,2014-11
+CL,Warning,Models disagree,Ridge 4.29% vs RF 6.56% (-227bp apart): treat the fair value with care,2014-11
+CZ,Warning,Models disagree,Ridge -0.63% vs RF 1.21% (-184bp apart): treat the fair value with care,2014-11
+CZ,Warning,FX valuation extreme,"REER -8.8% vs 5y average (z -2.2): cheap, constrains cuts",2014-11
+IN,Serious,Fair-value gap,"Policy +184bp vs fair value (z +2.0), too tight: cuts likely, receive",2014-11
+KR,Warning,Models disagree,Ridge 1.89% vs RF 3.83% (-194bp apart): treat the fair value with care,2014-11
+KR,Warning,Inflation momentum breakout,6m annualised CPI -0.0% vs YoY 1.1% (z -2.0),2014-11
+TH,Warning,Inflation momentum breakout,6m annualised CPI -0.3% vs YoY 1.5% (z -2.2),2014-11
+BR,Warning,Models disagree,Ridge 11.59% vs RF 9.58% (+200bp apart): treat the fair value with care,2014-12
+CL,Warning,Models disagree,Ridge 4.32% vs RF 6.49% (-217bp apart): treat the fair value with care,2014-12
+CZ,Warning,Models disagree,Ridge -0.71% vs RF 1.27% (-199bp apart): treat the fair value with care,2014-12
+CZ,Warning,FX valuation extreme,"REER -9.0% vs 5y average (z -2.2): cheap, constrains cuts",2014-12
+IN,Critical,Fair-value gap,"Policy +282bp vs fair value (z +3.0), too tight: cuts likely, receive",2014-12
+IN,Warning,Models disagree,Ridge 6.06% vs RF 4.29% (+177bp apart): treat the fair value with care,2014-12
+KR,Warning,Models disagree,Ridge 1.79% vs RF 3.74% (-194bp apart): treat the fair value with care,2014-12
+KR,Warning,Inflation momentum breakout,6m annualised CPI -0.7% vs YoY 1.0% (z -2.8),2014-12
+TH,Warning,Models disagree,Ridge 1.40% vs RF 3.01% (-161bp apart): treat the fair value with care,2014-12
+TH,Warning,Inflation momentum breakout,6m annualised CPI -1.3% vs YoY 1.3% (z -2.9),2014-12
+BR,Warning,Models disagree,Ridge 11.56% vs RF 9.86% (+170bp apart): treat the fair value with care,2015-01
+ZA,Warning,Inflation momentum breakout,6m annualised CPI 2.3% vs YoY 5.5% (z -2.4),2015-01
+CZ,Warning,Models disagree,Ridge -0.72% vs RF 0.82% (-154bp apart): treat the fair value with care,2015-01
+CZ,Warning,FX valuation extreme,"REER -8.3% vs 5y average (z -2.1): cheap, constrains cuts",2015-01
+IN,Serious,Fair-value gap,"Policy +215bp vs fair value (z +2.1), too tight: cuts likely, receive",2015-01
+ID,Warning,Inflation momentum breakout,6m annualised CPI 12.9% vs YoY 8.4% (z +2.9),2015-01
+KR,Warning,Models disagree,Ridge 1.73% vs RF 3.72% (-198bp apart): treat the fair value with care,2015-01
+KR,Warning,Inflation momentum breakout,6m annualised CPI -0.5% vs YoY 0.8% (z -2.2),2015-01
+TH,Warning,Models disagree,Ridge 1.09% vs RF 2.89% (-180bp apart): treat the fair value with care,2015-01
+TH,Warning,Inflation momentum breakout,6m annualised CPI -2.1% vs YoY 0.6% (z -3.1),2015-01
+PH,Warning,Inflation momentum breakout,6m annualised CPI 0.9% vs YoY 1.9% (z -2.1),2015-01
+BR,Warning,Models disagree,Ridge 12.04% vs RF 10.06% (+198bp apart): treat the fair value with care,2015-02
+ZA,Warning,Inflation momentum breakout,6m annualised CPI 0.7% vs YoY 4.6% (z -3.3),2015-02
+HU,Warning,Models disagree,Ridge 2.09% vs RF 3.61% (-152bp apart): treat the fair value with care,2015-02
+CZ,Warning,Models disagree,Ridge -1.01% vs RF 0.83% (-184bp apart): treat the fair value with care,2015-02
+CZ,Warning,FX valuation extreme,"REER -9.5% vs 5y average (z -2.2): cheap, constrains cuts",2015-02
+KR,Warning,Models disagree,Ridge 1.92% vs RF 3.76% (-185bp apart): treat the fair value with care,2015-02
+TH,Warning,Models disagree,Ridge 0.71% vs RF 2.91% (-220bp apart): treat the fair value with care,2015-02
+TH,Warning,Inflation momentum breakout,6m annualised CPI -3.1% vs YoY -0.4% (z -3.4),2015-02
+PH,Warning,Inflation momentum breakout,6m annualised CPI -0.2% vs YoY 1.4% (z -3.1),2015-02
+BR,Warning,Models disagree,Ridge 12.43% vs RF 10.69% (+174bp apart): treat the fair value with care,2015-03
+BR,Warning,Inflation momentum breakout,6m annualised CPI 9.9% vs YoY 7.7% (z +2.4),2015-03
+ZA,Warning,Inflation momentum breakout,6m annualised CPI 0.6% vs YoY 4.0% (z -2.9),2015-03
+HU,Warning,Models disagree,Ridge 2.32% vs RF 4.15% (-183bp apart): treat the fair value with care,2015-03
+CZ,Warning,Models disagree,Ridge -1.06% vs RF 1.00% (-206bp apart): treat the fair value with care,2015-03
+CZ,Warning,FX valuation extreme,"REER -9.9% vs 5y average (z -2.2): cheap, constrains cuts",2015-03
+KR,Warning,Models disagree,Ridge 1.74% vs RF 3.74% (-200bp apart): treat the fair value with care,2015-03
+TH,Warning,Models disagree,Ridge 0.69% vs RF 2.94% (-224bp apart): treat the fair value with care,2015-03
+TH,Warning,Inflation momentum breakout,6m annualised CPI -2.7% vs YoY -0.5% (z -2.7),2015-03
+MY,Warning,Inflation momentum breakout,6m annualised CPI -1.1% vs YoY 0.1% (z -2.8),2015-03
+PH,Warning,Inflation momentum breakout,6m annualised CPI -0.4% vs YoY 1.4% (z -2.8),2015-03
+BR,Warning,Inflation momentum breakout,6m annualised CPI 11.5% vs YoY 8.1% (z +3.1),2015-04
+CO,Warning,Models disagree,Ridge 3.46% vs RF 5.11% (-164bp apart): treat the fair value with care,2015-04
+CO,Warning,Inflation momentum breakout,6m annualised CPI 6.0% vs YoY 4.6% (z +2.4),2015-04
+CZ,Warning,Models disagree,Ridge -1.00% vs RF 0.73% (-172bp apart): treat the fair value with care,2015-04
+CZ,Warning,FX valuation extreme,"REER -10.8% vs 5y average (z -2.3): cheap, constrains cuts",2015-04
+KR,Warning,Models disagree,Ridge 1.66% vs RF 3.68% (-202bp apart): treat the fair value with care,2015-04
+TH,Warning,Models disagree,Ridge 0.77% vs RF 2.96% (-219bp apart): treat the fair value with care,2015-04
+TH,Warning,Inflation momentum breakout,6m annualised CPI -2.0% vs YoY -0.6% (z -2.1),2015-04
+PH,Warning,Inflation momentum breakout,6m annualised CPI -1.1% vs YoY 1.4% (z -3.0),2015-04
+BR,Warning,Inflation momentum breakout,6m annualised CPI 12.2% vs YoY 8.2% (z +3.0),2015-05
+CO,Warning,Models disagree,Ridge 3.54% vs RF 5.11% (-157bp apart): treat the fair value with care,2015-05
+CO,Warning,Inflation momentum breakout,6m annualised CPI 6.8% vs YoY 4.6% (z +2.7),2015-05
+CZ,Warning,Models disagree,Ridge -0.86% vs RF 0.74% (-160bp apart): treat the fair value with care,2015-05
+CZ,Warning,FX valuation extreme,"REER -11.2% vs 5y average (z -2.3): cheap, constrains cuts",2015-05
+KR,Warning,Models disagree,Ridge 1.72% vs RF 3.68% (-197bp apart): treat the fair value with care,2015-05
+TH,Warning,Models disagree,Ridge 0.64% vs RF 2.86% (-222bp apart): treat the fair value with care,2015-05
+PH,Warning,Inflation momentum breakout,6m annualised CPI -0.4% vs YoY 1.4% (z -2.2),2015-05
+BR,Warning,Inflation momentum breakout,6m annualised CPI 12.7% vs YoY 8.5% (z +2.8),2015-06
+CO,Warning,Inflation momentum breakout,6m annualised CPI 7.1% vs YoY 4.4% (z +2.7),2015-06
+CZ,Warning,Models disagree,Ridge -0.76% vs RF 1.04% (-180bp apart): treat the fair value with care,2015-06
+CZ,Warning,FX valuation extreme,"REER -10.0% vs 5y average (z -2.1): cheap, constrains cuts",2015-06
+KR,Serious,Fair-value gap,"Policy -124bp vs fair value (z -2.1), too loose: hikes likely, pay",2015-06
+KR,Warning,Models disagree,Ridge 1.79% vs RF 3.68% (-188bp apart): treat the fair value with care,2015-06
+TH,Warning,Models disagree,Ridge 0.53% vs RF 3.04% (-251bp apart): treat the fair value with care,2015-06
+BR,Warning,Inflation momentum breakout,6m annualised CPI 12.7% vs YoY 8.9% (z +2.5),2015-07
+CO,Warning,Inflation momentum breakout,6m annualised CPI 6.8% vs YoY 4.4% (z +2.2),2015-07
+CZ,Warning,Models disagree,Ridge -0.79% vs RF 0.73% (-151bp apart): treat the fair value with care,2015-07
+KR,Warning,Models disagree,Ridge 1.85% vs RF 3.52% (-168bp apart): treat the fair value with care,2015-07
+TH,Warning,Models disagree,Ridge 0.67% vs RF 2.96% (-229bp apart): treat the fair value with care,2015-07
+PE,Warning,Inflation momentum breakout,6m annualised CPI 5.2% vs YoY 3.5% (z +2.0),2015-07
+ZA,Warning,Inflation momentum breakout,6m annualised CPI 9.6% vs YoY 5.0% (z +2.1),2015-08
+HU,Warning,Inflation momentum breakout,6m annualised CPI 4.7% vs YoY 0.4% (z +2.1),2015-08
+CZ,Warning,Models disagree,Ridge -0.92% vs RF 0.70% (-163bp apart): treat the fair value with care,2015-08
+KR,Warning,Models disagree,Ridge 1.78% vs RF 3.50% (-172bp apart): treat the fair value with care,2015-08
+TH,Warning,Models disagree,Ridge 0.68% vs RF 2.95% (-228bp apart): treat the fair value with care,2015-08
+MY,Warning,Inflation momentum breakout,6m annualised CPI 6.1% vs YoY 3.3% (z +2.9),2015-08
+PE,Warning,Inflation momentum breakout,6m annualised CPI 5.8% vs YoY 3.6% (z +2.4),2015-08
+CO,Warning,Models disagree,Ridge 3.38% vs RF 5.12% (-174bp apart): treat the fair value with care,2015-09
+CO,Warning,FX valuation extreme,"REER -24.7% vs 5y average (z -2.2): cheap, constrains cuts",2015-09
+CZ,Warning,Models disagree,Ridge -0.98% vs RF 1.07% (-205bp apart): treat the fair value with care,2015-09
+KR,Warning,Models disagree,Ridge 1.68% vs RF 3.47% (-179bp apart): treat the fair value with care,2015-09
+TH,Warning,Models disagree,Ridge 0.54% vs RF 2.92% (-238bp apart): treat the fair value with care,2015-09
+MY,Warning,FX valuation extreme,"REER -10.1% vs 5y average (z -2.3): cheap, constrains cuts",2015-09
+MY,Warning,Inflation momentum breakout,6m annualised CPI 7.4% vs YoY 3.1% (z +3.5),2015-09
+PE,Warning,Inflation momentum breakout,6m annualised CPI 5.9% vs YoY 4.0% (z +2.3),2015-09
+CO,Warning,Models disagree,Ridge 3.64% vs RF 6.76% (-311bp apart): treat the fair value with care,2015-10
+CO,Warning,FX valuation extreme,"REER -24.6% vs 5y average (z -2.2): cheap, constrains cuts",2015-10
+CZ,Warning,Models disagree,Ridge -0.91% vs RF 0.87% (-179bp apart): treat the fair value with care,2015-10
+KR,Warning,Models disagree,Ridge 1.49% vs RF 3.39% (-191bp apart): treat the fair value with care,2015-10
+TH,Warning,Models disagree,Ridge 0.50% vs RF 2.56% (-206bp apart): treat the fair value with care,2015-10
+MY,Warning,FX valuation extreme,"REER -14.8% vs 5y average (z -3.4): cheap, constrains cuts",2015-10
+CO,Warning,Models disagree,Ridge 4.13% vs RF 6.76% (-263bp apart): treat the fair value with care,2015-11
+CZ,Warning,Models disagree,Ridge -0.94% vs RF 0.85% (-179bp apart): treat the fair value with care,2015-11
+KR,Warning,Models disagree,Ridge 1.69% vs RF 3.46% (-177bp apart): treat the fair value with care,2015-11
+TH,Warning,Models disagree,Ridge 0.56% vs RF 2.56% (-200bp apart): treat the fair value with care,2015-11
+MY,Warning,FX valuation extreme,"REER -13.8% vs 5y average (z -3.1): cheap, constrains cuts",2015-11
+CO,Warning,Models disagree,Ridge 4.50% vs RF 7.41% (-291bp apart): treat the fair value with care,2015-12
+CZ,Warning,Models disagree,Ridge -1.14% vs RF 0.98% (-212bp apart): treat the fair value with care,2015-12
+ID,Serious,Fair-value gap,"Policy +167bp vs fair value (z +2.5), too tight: cuts likely, receive",2015-12
+KR,Warning,Models disagree,Ridge 1.63% vs RF 3.45% (-181bp apart): treat the fair value with care,2015-12
+TH,Warning,Models disagree,Ridge 0.45% vs RF 2.62% (-218bp apart): treat the fair value with care,2015-12
+MY,Warning,FX valuation extreme,"REER -13.1% vs 5y average (z -2.8): cheap, constrains cuts",2015-12
+CO,Warning,Models disagree,Ridge 4.55% vs RF 7.48% (-293bp apart): treat the fair value with care,2016-01
+CO,Warning,FX valuation extreme,"REER -25.6% vs 5y average (z -2.2): cheap, constrains cuts",2016-01
+CZ,Warning,Models disagree,Ridge -1.19% vs RF 0.98% (-217bp apart): treat the fair value with care,2016-01
+ID,Critical,Fair-value gap,"Policy +208bp vs fair value (z +2.9), too tight: cuts likely, receive",2016-01
+KR,Warning,Models disagree,Ridge 1.71% vs RF 3.42% (-171bp apart): treat the fair value with care,2016-01
+TH,Warning,Models disagree,Ridge 0.34% vs RF 2.56% (-222bp apart): treat the fair value with care,2016-01
+MY,Warning,FX valuation extreme,"REER -12.1% vs 5y average (z -2.5): cheap, constrains cuts",2016-01
+CO,Warning,Models disagree,Ridge 4.89% vs RF 7.75% (-286bp apart): treat the fair value with care,2016-02
+CO,Warning,Inflation momentum breakout,6m annualised CPI 9.1% vs YoY 7.5% (z +2.9),2016-02
+PL,Warning,Inflation momentum breakout,6m annualised CPI -2.7% vs YoY -1.0% (z -2.2),2016-02
+CZ,Warning,Models disagree,Ridge -0.95% vs RF 0.98% (-193bp apart): treat the fair value with care,2016-02
+KR,Warning,Models disagree,Ridge 1.47% vs RF 3.26% (-179bp apart): treat the fair value with care,2016-02
+TH,Warning,Models disagree,Ridge 0.23% vs RF 2.56% (-233bp apart): treat the fair value with care,2016-02
+MY,Warning,FX valuation extreme,"REER -12.2% vs 5y average (z -2.5): cheap, constrains cuts",2016-02
+CO,Warning,Models disagree,Ridge 4.98% vs RF 7.71% (-274bp apart): treat the fair value with care,2016-03
+CO,Warning,FX valuation extreme,"REER -25.0% vs 5y average (z -2.1): cheap, constrains cuts",2016-03
+CO,Warning,Inflation momentum breakout,6m annualised CPI 10.9% vs YoY 7.6% (z +3.4),2016-03
+CZ,Warning,Models disagree,Ridge -0.88% vs RF 1.02% (-190bp apart): treat the fair value with care,2016-03
+KR,Warning,Models disagree,Ridge 1.53% vs RF 3.42% (-189bp apart): treat the fair value with care,2016-03
+TH,Warning,Models disagree,Ridge 0.21% vs RF 2.59% (-238bp apart): treat the fair value with care,2016-03
+CO,Warning,Models disagree,Ridge 5.37% vs RF 7.52% (-215bp apart): treat the fair value with care,2016-04
+CO,Warning,Inflation momentum breakout,6m annualised CPI 11.4% vs YoY 8.0% (z +3.1),2016-04
+CZ,Warning,Models disagree,Ridge -1.01% vs RF 0.60% (-161bp apart): treat the fair value with care,2016-04
+KR,Warning,Models disagree,Ridge 1.42% vs RF 3.19% (-177bp apart): treat the fair value with care,2016-04
+TH,Warning,Models disagree,Ridge 0.29% vs RF 2.49% (-219bp apart): treat the fair value with care,2016-04
+CO,Warning,Models disagree,Ridge 5.40% vs RF 7.48% (-208bp apart): treat the fair value with care,2016-05
+CO,Warning,Inflation momentum breakout,6m annualised CPI 11.0% vs YoY 7.9% (z +2.5),2016-05
+KR,Warning,Models disagree,Ridge 1.56% vs RF 3.30% (-174bp apart): treat the fair value with care,2016-05
+TH,Warning,Models disagree,Ridge 0.44% vs RF 2.48% (-204bp apart): treat the fair value with care,2016-05
+CO,Warning,Models disagree,Ridge 5.49% vs RF 7.47% (-198bp apart): treat the fair value with care,2016-06
+CO,Warning,Inflation momentum breakout,6m annualised CPI 10.8% vs YoY 8.2% (z +2.2),2016-06
+KR,Warning,Models disagree,Ridge 1.49% vs RF 3.17% (-168bp apart): treat the fair value with care,2016-06
+TH,Warning,Models disagree,Ridge 0.70% vs RF 2.58% (-188bp apart): treat the fair value with care,2016-06
+CO,Warning,Models disagree,Ridge 5.72% vs RF 7.32% (-159bp apart): treat the fair value with care,2016-07
+CZ,Warning,Models disagree,Ridge -0.86% vs RF 0.64% (-150bp apart): treat the fair value with care,2016-07
+KR,Warning,Models disagree,Ridge 1.44% vs RF 3.05% (-161bp apart): treat the fair value with care,2016-07
+TH,Warning,Models disagree,Ridge 0.76% vs RF 2.49% (-173bp apart): treat the fair value with care,2016-07
+BR,Warning,Models disagree,Ridge 14.26% vs RF 12.31% (+195bp apart): treat the fair value with care,2016-08
+CO,Warning,Models disagree,Ridge 5.85% vs RF 8.32% (-247bp apart): treat the fair value with care,2016-08
+KR,Warning,Models disagree,Ridge 1.28% vs RF 2.98% (-170bp apart): treat the fair value with care,2016-08
+TH,Warning,Models disagree,Ridge 0.65% vs RF 2.48% (-182bp apart): treat the fair value with care,2016-08
+BR,Warning,Models disagree,Ridge 14.43% vs RF 12.47% (+195bp apart): treat the fair value with care,2016-09
+CO,Warning,Models disagree,Ridge 5.45% vs RF 7.33% (-188bp apart): treat the fair value with care,2016-09
+CZ,Warning,Models disagree,Ridge -0.78% vs RF 0.77% (-155bp apart): treat the fair value with care,2016-09
+KR,Warning,Models disagree,Ridge 1.38% vs RF 3.03% (-165bp apart): treat the fair value with care,2016-09
+TH,Warning,Models disagree,Ridge 0.73% vs RF 2.52% (-179bp apart): treat the fair value with care,2016-09
+CN,Warning,Inflation momentum breakout,6m annualised CPI -1.8% vs YoY 1.5% (z -2.4),2016-09
+CO,Warning,Models disagree,Ridge 5.28% vs RF 7.26% (-198bp apart): treat the fair value with care,2016-10
+TH,Warning,Models disagree,Ridge 0.82% vs RF 2.33% (-151bp apart): treat the fair value with care,2016-10
+BR,Warning,Models disagree,Ridge 14.12% vs RF 12.40% (+172bp apart): treat the fair value with care,2016-11
+CO,Serious,Fair-value gap,"Policy +179bp vs fair value (z +2.2), too tight: cuts likely, receive",2016-11
+CO,Warning,Models disagree,Ridge 5.07% vs RF 6.85% (-178bp apart): treat the fair value with care,2016-11
+BR,Warning,Models disagree,Ridge 13.70% vs RF 12.17% (+153bp apart): treat the fair value with care,2016-12
+CO,Serious,Fair-value gap,"Policy +180bp vs fair value (z +2.2), too tight: cuts likely, receive",2016-12
+CO,Warning,Models disagree,Ridge 4.82% vs RF 6.58% (-176bp apart): treat the fair value with care,2016-12
+BR,Warning,Models disagree,Ridge 13.47% vs RF 11.75% (+172bp apart): treat the fair value with care,2017-01
+CL,Warning,Inflation momentum breakout,6m annualised CPI 1.1% vs YoY 2.7% (z -2.9),2017-01
+CO,Warning,Models disagree,Ridge 4.95% vs RF 6.69% (-175bp apart): treat the fair value with care,2017-01
+PL,Warning,Inflation momentum breakout,6m annualised CPI 1.7% vs YoY 1.0% (z +2.0),2017-01
+MY,Warning,FX valuation extreme,"REER -11.3% vs 5y average (z -2.1): cheap, constrains cuts",2017-01
+BR,Warning,Models disagree,Ridge 13.16% vs RF 11.36% (+179bp apart): treat the fair value with care,2017-02
+MX,Warning,FX valuation extreme,"REER -22.9% vs 5y average (z -2.1): cheap, constrains cuts",2017-02
+MX,Warning,Inflation momentum breakout,6m annualised CPI 9.2% vs YoY 4.7% (z +2.5),2017-02
+CL,Warning,Inflation momentum breakout,6m annualised CPI 1.7% vs YoY 2.8% (z -2.1),2017-02
+CO,Warning,Models disagree,Ridge 5.02% vs RF 6.72% (-170bp apart): treat the fair value with care,2017-02
+PL,Warning,Inflation momentum breakout,6m annualised CPI 3.1% vs YoY 1.9% (z +3.2),2017-02
+KR,Serious,Fair-value gap,"Policy -166bp vs fair value (z -2.1), too loose: hikes likely, pay",2017-02
+KR,Warning,Inflation momentum breakout,6m annualised CPI 4.1% vs YoY 2.2% (z +3.8),2017-02
+TH,Serious,Fair-value gap,"Policy -61bp vs fair value (z -2.4), too loose: hikes likely, pay",2017-02
+MY,Serious,Fair-value gap,"Policy -91bp vs fair value (z -2.2), too loose: hikes likely, pay",2017-02
+CN,Warning,Models disagree,Ridge 6.05% vs RF 4.40% (+164bp apart): treat the fair value with care,2017-02
+TR,Warning,Inflation momentum breakout,6m annualised CPI 12.5% vs YoY 9.2% (z +2.0),2017-02
+BR,Warning,Models disagree,Ridge 12.88% vs RF 11.15% (+173bp apart): treat the fair value with care,2017-03
+MX,Warning,Inflation momentum breakout,6m annualised CPI 9.9% vs YoY 4.9% (z +2.7),2017-03
+CO,Warning,Models disagree,Ridge 5.07% vs RF 7.31% (-223bp apart): treat the fair value with care,2017-03
+PL,Warning,Inflation momentum breakout,6m annualised CPI 4.1% vs YoY 2.3% (z +3.5),2017-03
+HU,Serious,Fair-value gap,"Policy -289bp vs fair value (z -2.1), too loose: hikes likely, pay",2017-03
+CZ,Serious,Fair-value gap,"Policy -137bp vs fair value (z -2.2), too loose: hikes likely, pay",2017-03
+CZ,Warning,Models disagree,Ridge 0.41% vs RF 2.43% (-202bp apart): treat the fair value with care,2017-03
+CZ,Warning,Inflation momentum breakout,6m annualised CPI 4.0% vs YoY 2.5% (z +3.3),2017-03
+KR,Serious,Fair-value gap,"Policy -204bp vs fair value (z -2.5), too loose: hikes likely, pay",2017-03
+KR,Warning,Models disagree,Ridge 2.35% vs RF 4.23% (-188bp apart): treat the fair value with care,2017-03
+KR,Warning,Inflation momentum breakout,6m annualised CPI 4.1% vs YoY 2.1% (z +3.2),2017-03
+TH,Critical,Fair-value gap,"Policy -75bp vs fair value (z -2.8), too loose: hikes likely, pay",2017-03
+TH,Warning,Models disagree,Ridge 1.39% vs RF 3.11% (-172bp apart): treat the fair value with care,2017-03
+MY,Critical,Fair-value gap,"Policy -217bp vs fair value (z -5.1), too loose: hikes likely, pay",2017-03
+MY,Warning,Inflation momentum breakout,6m annualised CPI 7.0% vs YoY 4.5% (z +2.4),2017-03
+TR,Warning,Inflation momentum breakout,6m annualised CPI 15.0% vs YoY 10.1% (z +3.0),2017-03
+BR,Warning,Models disagree,Ridge 12.62% vs RF 10.95% (+167bp apart): treat the fair value with care,2017-04
+MX,Warning,Inflation momentum breakout,6m annualised CPI 9.9% vs YoY 5.4% (z +2.5),2017-04
+PL,Warning,Inflation momentum breakout,6m annualised CPI 3.9% vs YoY 2.0% (z +2.8),2017-04
+CZ,Warning,Inflation momentum breakout,6m annualised CPI 4.4% vs YoY 2.6% (z +3.1),2017-04
+MY,Critical,Fair-value gap,"Policy -219bp vs fair value (z -4.3), too loose: hikes likely, pay",2017-04
+MY,Warning,Inflation momentum breakout,6m annualised CPI 7.2% vs YoY 4.9% (z +2.3),2017-04
+TR,Warning,Inflation momentum breakout,6m annualised CPI 16.9% vs YoY 11.3% (z +3.5),2017-04
+PE,Warning,Inflation momentum breakout,6m annualised CPI 6.0% vs YoY 4.0% (z +2.3),2017-04
+BR,Warning,Models disagree,Ridge 12.34% vs RF 10.76% (+158bp apart): treat the fair value with care,2017-05
+PL,Warning,Inflation momentum breakout,6m annualised CPI 3.5% vs YoY 2.0% (z +2.3),2017-05
+CZ,Warning,Inflation momentum breakout,6m annualised CPI 3.7% vs YoY 2.0% (z +2.2),2017-05
+IN,Warning,FX valuation extreme,"REER +10.4% vs 5y average (z +2.1): rich, room to cut",2017-05
+MY,Critical,Fair-value gap,"Policy -151bp vs fair value (z -2.6), too loose: hikes likely, pay",2017-05
+TR,Warning,Inflation momentum breakout,6m annualised CPI 16.6% vs YoY 11.9% (z +2.9),2017-05
+BR,Warning,Models disagree,Ridge 12.18% vs RF 10.48% (+170bp apart): treat the fair value with care,2017-06
+CZ,Serious,Fair-value gap,"Policy -127bp vs fair value (z -2.3), too loose: hikes likely, pay",2017-06
+CZ,Warning,Models disagree,Ridge 0.25% vs RF 2.38% (-213bp apart): treat the fair value with care,2017-06
+KR,Serious,Fair-value gap,"Policy -197bp vs fair value (z -2.2), too loose: hikes likely, pay",2017-06
+KR,Warning,Models disagree,Ridge 2.22% vs RF 4.22% (-199bp apart): treat the fair value with care,2017-06
+TH,Serious,Fair-value gap,"Policy -54bp vs fair value (z -2.1), too loose: hikes likely, pay",2017-06
+TH,Warning,Models disagree,Ridge 0.92% vs RF 3.15% (-223bp apart): treat the fair value with care,2017-06
+MY,Serious,Fair-value gap,"Policy -146bp vs fair value (z -2.4), too loose: hikes likely, pay",2017-06
+TR,Warning,Inflation momentum breakout,6m annualised CPI 16.5% vs YoY 11.7% (z +2.6),2017-06
+BR,Warning,Models disagree,Ridge 11.74% vs RF 9.79% (+195bp apart): treat the fair value with care,2017-07
+CZ,Warning,Models disagree,Ridge 0.21% vs RF 2.05% (-184bp apart): treat the fair value with care,2017-07
+KR,Warning,Models disagree,Ridge 2.07% vs RF 3.99% (-192bp apart): treat the fair value with care,2017-07
+TH,Warning,Models disagree,Ridge 0.93% vs RF 3.00% (-207bp apart): treat the fair value with care,2017-07
+BR,Warning,Models disagree,Ridge 11.65% vs RF 9.08% (+257bp apart): treat the fair value with care,2017-08
+CZ,Warning,Models disagree,Ridge 0.35% vs RF 2.08% (-174bp apart): treat the fair value with care,2017-08
+KR,Warning,Models disagree,Ridge 2.13% vs RF 4.00% (-187bp apart): treat the fair value with care,2017-08
+TH,Warning,Models disagree,Ridge 0.97% vs RF 3.02% (-205bp apart): treat the fair value with care,2017-08
+BR,Warning,Models disagree,Ridge 11.54% vs RF 9.04% (+250bp apart): treat the fair value with care,2017-09
+CZ,Warning,Models disagree,Ridge 0.51% vs RF 2.12% (-160bp apart): treat the fair value with care,2017-09
+KR,Warning,Models disagree,Ridge 2.36% vs RF 4.01% (-165bp apart): treat the fair value with care,2017-09
+TH,Serious,Fair-value gap,"Policy -56bp vs fair value (z -2.1), too loose: hikes likely, pay",2017-09
+TH,Warning,Models disagree,Ridge 1.08% vs RF 3.03% (-195bp apart): treat the fair value with care,2017-09
+BR,Warning,Models disagree,Ridge 11.38% vs RF 8.34% (+304bp apart): treat the fair value with care,2017-10
+CL,Warning,Inflation momentum breakout,6m annualised CPI 0.5% vs YoY 1.5% (z -2.3),2017-10
+PE,Warning,Inflation momentum breakout,6m annualised CPI 0.0% vs YoY 2.9% (z -2.9),2017-10
+BR,Warning,Models disagree,Ridge 11.34% vs RF 8.44% (+290bp apart): treat the fair value with care,2017-11
+PE,Warning,Inflation momentum breakout,6m annualised CPI -0.4% vs YoY 2.0% (z -2.9),2017-11
+BR,Serious,Fair-value gap,"Policy -313bp vs fair value (z -2.0), too loose: hikes likely, pay",2017-12
+BR,Warning,Models disagree,Ridge 11.02% vs RF 9.24% (+178bp apart): treat the fair value with care,2017-12
+CZ,Serious,Fair-value gap,"Policy -120bp vs fair value (z -2.2), too loose: hikes likely, pay",2017-12
+CZ,Warning,Models disagree,Ridge 0.90% vs RF 2.50% (-160bp apart): treat the fair value with care,2017-12
+KR,Warning,Models disagree,Ridge 2.03% vs RF 4.27% (-224bp apart): treat the fair value with care,2017-12
+TH,Critical,Fair-value gap,"Policy -98bp vs fair value (z -3.3), too loose: hikes likely, pay",2017-12
+TH,Warning,Models disagree,Ridge 1.63% vs RF 3.33% (-171bp apart): treat the fair value with care,2017-12
+PE,Warning,Inflation momentum breakout,6m annualised CPI 0.1% vs YoY 1.5% (z -2.2),2017-12
+BR,Warning,Models disagree,Ridge 10.86% vs RF 8.69% (+217bp apart): treat the fair value with care,2018-01
+KR,Warning,Models disagree,Ridge 2.12% vs RF 3.77% (-165bp apart): treat the fair value with care,2018-01
+TH,Critical,Fair-value gap,"Policy -85bp vs fair value (z -2.7), too loose: hikes likely, pay",2018-01
+BR,Warning,Models disagree,Ridge 10.69% vs RF 8.47% (+222bp apart): treat the fair value with care,2018-02
+KR,Warning,Models disagree,Ridge 2.03% vs RF 3.75% (-172bp apart): treat the fair value with care,2018-02
+TH,Critical,Fair-value gap,"Policy -87bp vs fair value (z -2.6), too loose: hikes likely, pay",2018-02
+PH,Warning,Inflation momentum breakout,6m annualised CPI 5.3% vs YoY 3.4% (z +2.7),2018-02
+BR,Serious,Fair-value gap,"Policy -294bp vs fair value (z -2.0), too loose: hikes likely, pay",2018-03
+BR,Warning,Models disagree,Ridge 10.44% vs RF 8.44% (+201bp apart): treat the fair value with care,2018-03
+CZ,Warning,Models disagree,Ridge 0.72% vs RF 2.34% (-162bp apart): treat the fair value with care,2018-03
+KR,Warning,Models disagree,Ridge 2.18% vs RF 3.96% (-178bp apart): treat the fair value with care,2018-03
+TH,Critical,Fair-value gap,"Policy -89bp vs fair value (z -2.5), too loose: hikes likely, pay",2018-03
+TH,Warning,Models disagree,Ridge 1.49% vs RF 3.30% (-181bp apart): treat the fair value with care,2018-03
+CN,Warning,Inflation momentum breakout,6m annualised CPI 5.5% vs YoY 2.7% (z +2.5),2018-03
+PE,Warning,Inflation momentum breakout,6m annualised CPI -0.3% vs YoY 1.2% (z -2.2),2018-03
+PH,Warning,Inflation momentum breakout,6m annualised CPI 6.4% vs YoY 3.7% (z +3.1),2018-03
+BR,Warning,Models disagree,Ridge 10.25% vs RF 7.33% (+291bp apart): treat the fair value with care,2018-04
+PH,Warning,Inflation momentum breakout,6m annualised CPI 6.2% vs YoY 4.2% (z +2.6),2018-04
+BR,Warning,Models disagree,Ridge 10.14% vs RF 7.75% (+239bp apart): treat the fair value with care,2018-05
+PH,Warning,Inflation momentum breakout,6m annualised CPI 6.6% vs YoY 4.3% (z +2.6),2018-05
+BR,Serious,Fair-value gap,"Policy -284bp vs fair value (z -2.1), too loose: hikes likely, pay",2018-06
+BR,Warning,Models disagree,Ridge 10.13% vs RF 8.55% (+159bp apart): treat the fair value with care,2018-06
+CL,Warning,Models disagree,Ridge 3.10% vs RF 4.64% (-153bp apart): treat the fair value with care,2018-06
+CZ,Warning,Models disagree,Ridge 1.09% vs RF 2.62% (-153bp apart): treat the fair value with care,2018-06
+KR,Warning,Models disagree,Ridge 2.49% vs RF 4.57% (-208bp apart): treat the fair value with care,2018-06
+KR,Warning,Inflation momentum breakout,6m annualised CPI 3.4% vs YoY 1.5% (z +2.0),2018-06
+TH,Critical,Fair-value gap,"Policy -131bp vs fair value (z -3.4), too loose: hikes likely, pay",2018-06
+TH,Warning,Models disagree,Ridge 1.88% vs RF 3.74% (-186bp apart): treat the fair value with care,2018-06
+TR,Warning,FX valuation extreme,"REER -21.0% vs 5y average (z -2.1): cheap, constrains cuts",2018-06
+BR,Serious,Fair-value gap,"Policy -343bp vs fair value (z -2.5), too loose: hikes likely, pay",2018-07
+BR,Warning,Models disagree,Ridge 10.69% vs RF 9.17% (+152bp apart): treat the fair value with care,2018-07
+KR,Warning,Models disagree,Ridge 2.43% vs RF 4.36% (-193bp apart): treat the fair value with care,2018-07
+TH,Critical,Fair-value gap,"Policy -124bp vs fair value (z -3.0), too loose: hikes likely, pay",2018-07
+TH,Warning,Models disagree,Ridge 1.88% vs RF 3.60% (-172bp apart): treat the fair value with care,2018-07
+MY,Warning,Inflation momentum breakout,6m annualised CPI -2.1% vs YoY 0.8% (z -2.3),2018-07
+TR,Warning,FX valuation extreme,"REER -21.2% vs 5y average (z -2.1): cheap, constrains cuts",2018-07
+TR,Warning,Inflation momentum breakout,6m annualised CPI 19.2% vs YoY 15.4% (z +2.5),2018-07
+PH,Warning,Inflation momentum breakout,6m annualised CPI 6.3% vs YoY 5.1% (z +2.1),2018-07
+BR,Critical,Fair-value gap,"Policy -362bp vs fair value (z -2.6), too loose: hikes likely, pay",2018-08
+KR,Warning,Models disagree,Ridge 2.28% vs RF 4.34% (-206bp apart): treat the fair value with care,2018-08
+TH,Critical,Fair-value gap,"Policy -128bp vs fair value (z -2.8), too loose: hikes likely, pay",2018-08
+TH,Warning,Models disagree,Ridge 1.95% vs RF 3.60% (-164bp apart): treat the fair value with care,2018-08
+MY,Warning,Inflation momentum breakout,6m annualised CPI -2.5% vs YoY 0.9% (z -2.2),2018-08
+TR,Warning,FX valuation extreme,"REER -22.0% vs 5y average (z -2.1): cheap, constrains cuts",2018-08
+BR,Serious,Fair-value gap,"Policy -351bp vs fair value (z -2.4), too loose: hikes likely, pay",2018-09
+KR,Warning,Models disagree,Ridge 2.68% vs RF 4.34% (-166bp apart): treat the fair value with care,2018-09
+TH,Critical,Fair-value gap,"Policy -140bp vs fair value (z -2.9), too loose: hikes likely, pay",2018-09
+TR,Warning,FX valuation extreme,"REER -34.7% vs 5y average (z -3.2): cheap, constrains cuts",2018-09
+TR,Warning,Inflation momentum breakout,6m annualised CPI 21.8% vs YoY 17.9% (z +2.7),2018-09
+BR,Serious,Fair-value gap,"Policy -343bp vs fair value (z -2.2), too loose: hikes likely, pay",2018-10
+TH,Critical,Fair-value gap,"Policy -132bp vs fair value (z -2.6), too loose: hikes likely, pay",2018-10
+TR,Warning,FX valuation extreme,"REER -35.0% vs 5y average (z -3.2): cheap, constrains cuts",2018-10
+TR,Warning,Inflation momentum breakout,6m annualised CPI 34.9% vs YoY 24.5% (z +5.3),2018-10
+PH,Warning,Inflation momentum breakout,6m annualised CPI 7.7% vs YoY 6.9% (z +2.3),2018-10
+BR,Serious,Fair-value gap,"Policy -383bp vs fair value (z -2.4), too loose: hikes likely, pay",2018-11
+TH,Serious,Fair-value gap,"Policy -128bp vs fair value (z -2.4), too loose: hikes likely, pay",2018-11
+TR,Warning,FX valuation extreme,"REER -26.4% vs 5y average (z -2.4): cheap, constrains cuts",2018-11
+TR,Warning,Inflation momentum breakout,6m annualised CPI 37.0% vs YoY 25.2% (z +4.2),2018-11
+BR,Warning,Models disagree,Ridge 10.46% vs RF 8.64% (+182bp apart): treat the fair value with care,2018-12
+TR,Warning,Inflation momentum breakout,6m annualised CPI 28.9% vs YoY 21.6% (z +2.3),2018-12
+BR,Warning,Models disagree,Ridge 10.10% vs RF 7.68% (+241bp apart): treat the fair value with care,2019-01
+KR,Warning,Models disagree,Ridge 2.38% vs RF 3.89% (-151bp apart): treat the fair value with care,2019-01
+BR,Warning,Models disagree,Ridge 10.13% vs RF 7.75% (+239bp apart): treat the fair value with care,2019-02
+ZA,Warning,Inflation momentum breakout,6m annualised CPI 1.1% vs YoY 4.0% (z -2.4),2019-02
+KR,Warning,Models disagree,Ridge 1.98% vs RF 3.86% (-188bp apart): treat the fair value with care,2019-02
+BR,Warning,Models disagree,Ridge 10.27% vs RF 8.07% (+220bp apart): treat the fair value with care,2019-03
+KR,Warning,Models disagree,Ridge 2.04% vs RF 3.84% (-180bp apart): treat the fair value with care,2019-03
+BR,Warning,Models disagree,Ridge 10.51% vs RF 8.69% (+183bp apart): treat the fair value with care,2019-04
+KR,Warning,Models disagree,Ridge 1.91% vs RF 3.49% (-158bp apart): treat the fair value with care,2019-04
+KR,Warning,Inflation momentum breakout,6m annualised CPI -2.2% vs YoY 0.4% (z -3.4),2019-04
+PH,Warning,Inflation momentum breakout,6m annualised CPI -0.8% vs YoY 3.4% (z -2.1),2019-04
+BR,Warning,Models disagree,Ridge 10.71% vs RF 9.15% (+156bp apart): treat the fair value with care,2019-05
+KR,Warning,Inflation momentum breakout,6m annualised CPI -1.1% vs YoY 0.6% (z -2.0),2019-05
+BR,Warning,Models disagree,Ridge 10.67% vs RF 8.94% (+172bp apart): treat the fair value with care,2019-06
+HU,Warning,Inflation momentum breakout,6m annualised CPI 5.5% vs YoY 3.9% (z +2.6),2019-06
+CZ,Warning,Inflation momentum breakout,6m annualised CPI 4.7% vs YoY 2.9% (z +2.6),2019-06
+TR,Warning,FX valuation extreme,"REER -24.1% vs 5y average (z -2.0): cheap, constrains cuts",2019-06
+BR,Warning,Models disagree,Ridge 10.41% vs RF 6.99% (+342bp apart): treat the fair value with care,2019-07
+HU,Warning,Inflation momentum breakout,6m annualised CPI 5.8% vs YoY 3.4% (z +2.5),2019-07
+CZ,Warning,Inflation momentum breakout,6m annualised CPI 4.7% vs YoY 2.6% (z +2.3),2019-07
+BR,Warning,Models disagree,Ridge 10.43% vs RF 6.89% (+355bp apart): treat the fair value with care,2019-08
+PL,Warning,Inflation momentum breakout,6m annualised CPI 4.6% vs YoY 2.6% (z +2.2),2019-08
+HU,Warning,Inflation momentum breakout,6m annualised CPI 5.6% vs YoY 3.2% (z +2.1),2019-08
+TH,Serious,Fair-value gap,"Policy -129bp vs fair value (z -2.1), too loose: hikes likely, pay",2019-08
+BR,Warning,Models disagree,Ridge 10.42% vs RF 6.55% (+388bp apart): treat the fair value with care,2019-09
+MX,Warning,Models disagree,Ridge 6.29% vs RF 4.71% (+158bp apart): treat the fair value with care,2019-09
+KR,Warning,Models disagree,Ridge 1.87% vs RF 3.44% (-157bp apart): treat the fair value with care,2019-09
+BR,Warning,Models disagree,Ridge 10.05% vs RF 6.06% (+398bp apart): treat the fair value with care,2019-10
+MX,Warning,Models disagree,Ridge 6.27% vs RF 4.70% (+157bp apart): treat the fair value with care,2019-10
+ZA,Warning,Models disagree,Ridge 7.25% vs RF 5.51% (+174bp apart): treat the fair value with care,2019-10
+CN,Warning,Models disagree,Ridge 6.23% vs RF 4.46% (+177bp apart): treat the fair value with care,2019-10
+BR,Warning,Models disagree,Ridge 9.87% vs RF 5.34% (+452bp apart): treat the fair value with care,2019-11
+BR,Warning,Inflation momentum breakout,6m annualised CPI 1.0% vs YoY 2.5% (z -2.3),2019-11
+MX,Warning,Models disagree,Ridge 6.31% vs RF 4.72% (+159bp apart): treat the fair value with care,2019-11
+CL,Warning,Inflation momentum breakout,6m annualised CPI 3.8% vs YoY 2.7% (z +2.1),2019-11
+CN,Serious,Fair-value gap,"Policy -172bp vs fair value (z -2.2), too loose: hikes likely, pay",2019-11
+CN,Warning,Inflation momentum breakout,6m annualised CPI 6.1% vs YoY 4.0% (z +2.7),2019-11
+BR,Warning,Models disagree,Ridge 10.14% vs RF 6.44% (+370bp apart): treat the fair value with care,2019-12
+MX,Warning,Models disagree,Ridge 6.32% vs RF 4.15% (+217bp apart): treat the fair value with care,2019-12
+TH,Warning,Inflation momentum breakout,6m annualised CPI -1.3% vs YoY 0.2% (z -2.1),2019-12
+CN,Critical,Fair-value gap,"Policy -244bp vs fair value (z -3.0), too loose: hikes likely, pay",2019-12
+CN,Warning,Inflation momentum breakout,6m annualised CPI 6.6% vs YoY 4.7% (z +2.6),2019-12
+BR,Warning,Models disagree,Ridge 10.55% vs RF 6.46% (+409bp apart): treat the fair value with care,2020-01
+MX,Warning,Models disagree,Ridge 6.33% vs RF 4.48% (+185bp apart): treat the fair value with care,2020-01
+ZA,Warning,Models disagree,Ridge 7.01% vs RF 5.46% (+155bp apart): treat the fair value with care,2020-01
+IN,Warning,Inflation momentum breakout,6m annualised CPI 10.6% vs YoY 7.3% (z +2.1),2020-01
+ID,Warning,Models disagree,Ridge 5.20% vs RF 3.29% (+192bp apart): treat the fair value with care,2020-01
+ID,Warning,Inflation momentum breakout,6m annualised CPI 1.3% vs YoY 2.7% (z -2.3),2020-01
+CN,Critical,Fair-value gap,"Policy -228bp vs fair value (z -2.6), too loose: hikes likely, pay",2020-01
+CN,Warning,Inflation momentum breakout,6m annualised CPI 6.8% vs YoY 4.7% (z +2.5),2020-01
+BR,Warning,Models disagree,Ridge 10.39% vs RF 6.35% (+404bp apart): treat the fair value with care,2020-02
+MX,Warning,Models disagree,Ridge 6.36% vs RF 4.78% (+158bp apart): treat the fair value with care,2020-02
+CZ,Warning,Models disagree,Ridge 1.97% vs RF 3.53% (-156bp apart): treat the fair value with care,2020-02
+CN,Critical,Fair-value gap,"Policy -295bp vs fair value (z -3.2), too loose: hikes likely, pay",2020-02
+CN,Warning,Inflation momentum breakout,6m annualised CPI 8.9% vs YoY 5.6% (z +3.3),2020-02
+BR,Serious,Fair-value gap,"Policy -485bp vs fair value (z -2.2), too loose: hikes likely, pay",2020-03
+BR,Warning,Models disagree,Ridge 10.16% vs RF 7.04% (+312bp apart): treat the fair value with care,2020-03
+MX,Warning,Models disagree,Ridge 6.46% vs RF 4.74% (+172bp apart): treat the fair value with care,2020-03
+CL,Critical,Fair-value gap,"Policy -302bp vs fair value (z -2.6), too loose: hikes likely, pay",2020-03
+CL,Warning,Inflation momentum breakout,6m annualised CPI 4.1% vs YoY 3.9% (z +2.2),2020-03
+ZA,Critical,Fair-value gap,"Policy -121bp vs fair value (z -3.1), too loose: hikes likely, pay",2020-03
+PL,Serious,Fair-value gap,"Policy -438bp vs fair value (z -2.2), too loose: hikes likely, pay",2020-03
+PL,Warning,Inflation momentum breakout,6m annualised CPI 5.5% vs YoY 4.7% (z +2.5),2020-03
+CZ,Critical,Fair-value gap,"Policy -153bp vs fair value (z -2.8), too loose: hikes likely, pay",2020-03
+CN,Critical,Fair-value gap,"Policy -266bp vs fair value (z -2.7), too loose: hikes likely, pay",2020-03
+CN,Warning,Inflation momentum breakout,6m annualised CPI 9.2% vs YoY 5.4% (z +3.0),2020-03
+BR,Warning,Models disagree,Ridge 9.59% vs RF 6.64% (+295bp apart): treat the fair value with care,2020-04
+CL,Critical,Fair-value gap,"Policy -341bp vs fair value (z -2.8), too loose: hikes likely, pay",2020-04
+CL,Warning,Inflation momentum breakout,6m annualised CPI 4.8% vs YoY 3.7% (z +2.8),2020-04
+ZA,Critical,Fair-value gap,"Policy -159bp vs fair value (z -3.8), too loose: hikes likely, pay",2020-04
+ZA,Warning,Models disagree,Ridge 6.63% vs RF 5.04% (+159bp apart): treat the fair value with care,2020-04
+PL,Serious,Fair-value gap,"Policy -451bp vs fair value (z -2.2), too loose: hikes likely, pay",2020-04
+PL,Warning,Inflation momentum breakout,6m annualised CPI 6.0% vs YoY 4.6% (z +2.7),2020-04
+CZ,Serious,Fair-value gap,"Policy -120bp vs fair value (z -2.1), too loose: hikes likely, pay",2020-04
+CZ,Warning,Inflation momentum breakout,6m annualised CPI 5.2% vs YoY 3.5% (z +2.5),2020-04
+TH,Warning,Inflation momentum breakout,6m annualised CPI -2.1% vs YoY -0.5% (z -2.5),2020-04
+BR,Warning,Models disagree,Ridge 9.15% vs RF 5.96% (+319bp apart): treat the fair value with care,2020-05
+MX,Warning,Models disagree,Ridge 5.12% vs RF 3.22% (+190bp apart): treat the fair value with care,2020-05
+CL,Critical,Fair-value gap,"Policy -321bp vs fair value (z -2.5), too loose: hikes likely, pay",2020-05
+ZA,Critical,Fair-value gap,"Policy -175bp vs fair value (z -3.8), too loose: hikes likely, pay",2020-05
+CZ,Critical,Fair-value gap,"Policy -161bp vs fair value (z -2.7), too loose: hikes likely, pay",2020-05
+IN,Serious,Fair-value gap,"Policy -224bp vs fair value (z -2.0), too loose: hikes likely, pay",2020-05
+KR,Warning,Models disagree,Ridge 1.29% vs RF 2.96% (-167bp apart): treat the fair value with care,2020-05
+TH,Warning,Models disagree,Ridge -0.16% vs RF 2.54% (-270bp apart): treat the fair value with care,2020-05
+TH,Warning,Inflation momentum breakout,6m annualised CPI -5.8% vs YoY -3.0% (z -5.3),2020-05
+MY,Warning,Models disagree,Ridge 0.59% vs RF 3.17% (-258bp apart): treat the fair value with care,2020-05
+MY,Warning,Inflation momentum breakout,6m annualised CPI -7.1% vs YoY -2.9% (z -4.6),2020-05
+CN,Warning,Models disagree,Ridge 5.85% vs RF 4.32% (+153bp apart): treat the fair value with care,2020-05
+BR,Serious,Fair-value gap,"Policy -515bp vs fair value (z -2.1), too loose: hikes likely, pay",2020-06
+BR,Warning,Models disagree,Ridge 8.56% vs RF 6.25% (+231bp apart): treat the fair value with care,2020-06
+CL,Serious,Fair-value gap,"Policy -282bp vs fair value (z -2.1), too loose: hikes likely, pay",2020-06
+ZA,Critical,Fair-value gap,"Policy -136bp vs fair value (z -2.7), too loose: hikes likely, pay",2020-06
+ZA,Warning,Inflation momentum breakout,6m annualised CPI 1.3% vs YoY 1.9% (z -2.2),2020-06
+KR,Warning,Models disagree,Ridge 1.23% vs RF 2.96% (-174bp apart): treat the fair value with care,2020-06
+TH,Warning,Models disagree,Ridge -0.32% vs RF 2.55% (-287bp apart): treat the fair value with care,2020-06
+TH,Warning,Inflation momentum breakout,6m annualised CPI -5.5% vs YoY -3.4% (z -3.7),2020-06
+MY,Warning,Models disagree,Ridge 0.62% vs RF 3.17% (-254bp apart): treat the fair value with care,2020-06
+MY,Warning,Inflation momentum breakout,6m annualised CPI -6.8% vs YoY -2.9% (z -3.6),2020-06
+BR,Warning,Models disagree,Ridge 8.24% vs RF 4.91% (+334bp apart): treat the fair value with care,2020-07
+BR,Warning,Inflation momentum breakout,6m annualised CPI 0.2% vs YoY 2.1% (z -2.6),2020-07
+ZA,Critical,Fair-value gap,"Policy -162bp vs fair value (z -3.0), too loose: hikes likely, pay",2020-07
+CZ,Serious,Fair-value gap,"Policy -150bp vs fair value (z -2.3), too loose: hikes likely, pay",2020-07
+CZ,Warning,Inflation momentum breakout,6m annualised CPI 4.9% vs YoY 3.3% (z +2.0),2020-07
+KR,Warning,Models disagree,Ridge 1.37% vs RF 2.94% (-157bp apart): treat the fair value with care,2020-07
+TH,Warning,Models disagree,Ridge 0.59% vs RF 2.46% (-187bp apart): treat the fair value with care,2020-07
+MY,Warning,Models disagree,Ridge 1.39% vs RF 3.04% (-165bp apart): treat the fair value with care,2020-07
+MY,Warning,Inflation momentum breakout,6m annualised CPI -5.2% vs YoY -1.9% (z -2.4),2020-07
+BR,Warning,Models disagree,Ridge 8.25% vs RF 4.92% (+333bp apart): treat the fair value with care,2020-08
+BR,Warning,Inflation momentum breakout,6m annualised CPI 0.5% vs YoY 2.3% (z -2.2),2020-08
+ZA,Critical,Fair-value gap,"Policy -168bp vs fair value (z -2.9), too loose: hikes likely, pay",2020-08
+CZ,Serious,Fair-value gap,"Policy -165bp vs fair value (z -2.4), too loose: hikes likely, pay",2020-08
+ID,Warning,Inflation momentum breakout,6m annualised CPI 1.1% vs YoY 1.4% (z -2.1),2020-08
+KR,Warning,Models disagree,Ridge 1.40% vs RF 2.95% (-155bp apart): treat the fair value with care,2020-08
+TH,Warning,Models disagree,Ridge 0.86% vs RF 2.45% (-159bp apart): treat the fair value with care,2020-08
+CN,Warning,Inflation momentum breakout,6m annualised CPI -3.2% vs YoY 2.7% (z -2.2),2020-08
+BR,Warning,Models disagree,Ridge 8.04% vs RF 5.57% (+247bp apart): treat the fair value with care,2020-09
+BR,Warning,Inflation momentum breakout,6m annualised CPI 0.5% vs YoY 2.4% (z -2.0),2020-09
+CL,Warning,Inflation momentum breakout,6m annualised CPI 0.8% vs YoY 2.5% (z -2.0),2020-09
+CO,Warning,Inflation momentum breakout,6m annualised CPI 0.0% vs YoY 1.9% (z -2.2),2020-09
+ZA,Critical,Fair-value gap,"Policy -155bp vs fair value (z -2.6), too loose: hikes likely, pay",2020-09
+ID,Warning,Inflation momentum breakout,6m annualised CPI 0.4% vs YoY 1.1% (z -2.9),2020-09
+KR,Warning,Models disagree,Ridge 1.11% vs RF 2.97% (-187bp apart): treat the fair value with care,2020-09
+TH,Warning,Models disagree,Ridge 0.68% vs RF 2.47% (-179bp apart): treat the fair value with care,2020-09
+MY,Warning,Models disagree,Ridge 1.27% vs RF 3.05% (-178bp apart): treat the fair value with care,2020-09
+CN,Warning,Inflation momentum breakout,6m annualised CPI -4.0% vs YoY 2.4% (z -2.4),2020-09
+BR,Warning,Models disagree,Ridge 8.11% vs RF 5.55% (+256bp apart): treat the fair value with care,2020-10
+CO,Warning,Inflation momentum breakout,6m annualised CPI -0.5% vs YoY 2.0% (z -2.3),2020-10
+ID,Warning,Inflation momentum breakout,6m annualised CPI 0.4% vs YoY 1.5% (z -2.4),2020-10
+KR,Warning,Models disagree,Ridge 1.12% vs RF 3.05% (-193bp apart): treat the fair value with care,2020-10
+TH,Warning,Models disagree,Ridge 0.55% vs RF 2.34% (-180bp apart): treat the fair value with care,2020-10
+MY,Warning,Models disagree,Ridge 1.23% vs RF 2.93% (-170bp apart): treat the fair value with care,2020-10
+BR,Warning,Models disagree,Ridge 8.34% vs RF 6.33% (+201bp apart): treat the fair value with care,2020-11
+CO,Warning,Inflation momentum breakout,6m annualised CPI -0.9% vs YoY 1.7% (z -2.4),2020-11
+ID,Warning,Inflation momentum breakout,6m annualised CPI 0.4% vs YoY 1.5% (z -2.3),2020-11
+KR,Warning,Models disagree,Ridge 0.87% vs RF 2.88% (-201bp apart): treat the fair value with care,2020-11
+TH,Warning,Models disagree,Ridge 0.68% vs RF 2.56% (-188bp apart): treat the fair value with care,2020-11
+TH,Warning,Inflation momentum breakout,6m annualised CPI 5.0% vs YoY -0.5% (z +2.5),2020-11
+MY,Warning,Models disagree,Ridge 1.31% vs RF 3.00% (-169bp apart): treat the fair value with care,2020-11
+TR,Warning,FX valuation extreme,"REER -26.9% vs 5y average (z -2.1): cheap, constrains cuts",2020-11
+BR,Serious,Fair-value gap,"Policy -603bp vs fair value (z -2.1), too loose: hikes likely, pay",2020-12
+BR,Warning,Inflation momentum breakout,6m annualised CPI 6.7% vs YoY 4.3% (z +2.2),2020-12
+CO,Warning,Inflation momentum breakout,6m annualised CPI -0.5% vs YoY 1.5% (z -2.0),2020-12
+ZA,Serious,Fair-value gap,"Policy -137bp vs fair value (z -2.0), too loose: hikes likely, pay",2020-12
+IN,Serious,Fair-value gap,"Policy -283bp vs fair value (z -2.3), too loose: hikes likely, pay",2020-12
+KR,Warning,Models disagree,Ridge 1.30% vs RF 2.90% (-159bp apart): treat the fair value with care,2020-12
+TH,Warning,Inflation momentum breakout,6m annualised CPI 4.9% vs YoY -0.4% (z +2.2),2020-12
+MY,Warning,Models disagree,Ridge 1.48% vs RF 2.98% (-151bp apart): treat the fair value with care,2020-12
+BR,Serious,Fair-value gap,"Policy -604bp vs fair value (z -2.0), too loose: hikes likely, pay",2021-01
+BR,Warning,Models disagree,Ridge 9.06% vs RF 7.03% (+203bp apart): treat the fair value with care,2021-01
+BR,Warning,Inflation momentum breakout,6m annualised CPI 9.0% vs YoY 4.5% (z +3.5),2021-01
+CZ,Warning,Inflation momentum breakout,6m annualised CPI -0.3% vs YoY 2.3% (z -2.7),2021-01
+BR,Serious,Fair-value gap,"Policy -624bp vs fair value (z -2.0), too loose: hikes likely, pay",2021-02
+BR,Warning,Inflation momentum breakout,6m annualised CPI 8.8% vs YoY 4.6% (z +2.8),2021-02
+CL,Warning,Inflation momentum breakout,6m annualised CPI 4.8% vs YoY 3.1% (z +2.5),2021-02
+BR,Serious,Fair-value gap,"Policy -645bp vs fair value (z -2.0), too loose: hikes likely, pay",2021-03
+BR,Warning,Inflation momentum breakout,6m annualised CPI 10.1% vs YoY 5.2% (z +3.2),2021-03
+CL,Warning,Inflation momentum breakout,6m annualised CPI 4.9% vs YoY 2.8% (z +2.4),2021-03
+TH,Warning,Models disagree,Ridge 0.66% vs RF 2.34% (-168bp apart): treat the fair value with care,2021-03
+PE,Warning,FX valuation extreme,"REER -8.1% vs 5y average (z -2.2): cheap, constrains cuts",2021-03
+BR,Serious,Fair-value gap,"Policy -685bp vs fair value (z -2.1), too loose: hikes likely, pay",2021-04
+BR,Warning,Inflation momentum breakout,6m annualised CPI 10.8% vs YoY 6.1% (z +3.0),2021-04
+PL,Warning,Inflation momentum breakout,6m annualised CPI 6.4% vs YoY 3.3% (z +2.4),2021-04
+PE,Warning,FX valuation extreme,"REER -7.8% vs 5y average (z -2.1): cheap, constrains cuts",2021-04
+PE,Warning,Inflation momentum breakout,6m annualised CPI 4.2% vs YoY 2.6% (z +3.1),2021-04
+BR,Warning,Inflation momentum breakout,6m annualised CPI 9.6% vs YoY 6.8% (z +2.1),2021-05
+MX,Serious,Fair-value gap,"Policy -244bp vs fair value (z -2.1), too loose: hikes likely, pay",2021-05
+ZA,Serious,Fair-value gap,"Policy -182bp vs fair value (z -2.4), too loose: hikes likely, pay",2021-05
+PL,Warning,Inflation momentum breakout,6m annualised CPI 7.8% vs YoY 4.2% (z +2.9),2021-05
+HU,Warning,Models disagree,Ridge 3.79% vs RF 5.79% (-200bp apart): treat the fair value with care,2021-05
+HU,Warning,Inflation momentum breakout,6m annualised CPI 6.6% vs YoY 5.1% (z +2.5),2021-05
+KR,Warning,Inflation momentum breakout,6m annualised CPI 3.6% vs YoY 2.5% (z +2.2),2021-05
+TH,Serious,Fair-value gap,"Policy -221bp vs fair value (z -2.5), too loose: hikes likely, pay",2021-05
+MY,Critical,Fair-value gap,"Policy -275bp vs fair value (z -3.7), too loose: hikes likely, pay",2021-05
+PE,Warning,FX valuation extreme,"REER -7.8% vs 5y average (z -2.1): cheap, constrains cuts",2021-05
+PE,Warning,Inflation momentum breakout,6m annualised CPI 3.9% vs YoY 2.4% (z +2.4),2021-05
+BR,Warning,Models disagree,Ridge 9.87% vs RF 11.43% (-156bp apart): treat the fair value with care,2021-06
+CO,Serious,Fair-value gap,"Policy -172bp vs fair value (z -2.5), too loose: hikes likely, pay",2021-06
+CO,Warning,Inflation momentum breakout,6m annualised CPI 7.3% vs YoY 3.3% (z +2.5),2021-06
+ZA,Critical,Fair-value gap,"Policy -270bp vs fair value (z -3.3), too loose: hikes likely, pay",2021-06
+PL,Warning,Inflation momentum breakout,6m annualised CPI 8.3% vs YoY 4.8% (z +2.8),2021-06
+HU,Warning,Models disagree,Ridge 3.97% vs RF 6.42% (-245bp apart): treat the fair value with care,2021-06
+HU,Warning,Inflation momentum breakout,6m annualised CPI 8.2% vs YoY 5.1% (z +3.3),2021-06
+KR,Warning,Inflation momentum breakout,6m annualised CPI 4.0% vs YoY 2.6% (z +2.3),2021-06
+MY,Critical,Fair-value gap,"Policy -245bp vs fair value (z -3.0), too loose: hikes likely, pay",2021-06
+PE,Warning,FX valuation extreme,"REER -10.4% vs 5y average (z -2.7): cheap, constrains cuts",2021-06
+CO,Serious,Fair-value gap,"Policy -175bp vs fair value (z -2.4), too loose: hikes likely, pay",2021-07
+CO,Warning,Models disagree,Ridge 2.74% vs RF 4.25% (-152bp apart): treat the fair value with care,2021-07
+ZA,Serious,Fair-value gap,"Policy -201bp vs fair value (z -2.3), too loose: hikes likely, pay",2021-07
+PL,Warning,Inflation momentum breakout,6m annualised CPI 8.3% vs YoY 4.3% (z +2.5),2021-07
+HU,Warning,Models disagree,Ridge 4.19% vs RF 6.20% (-202bp apart): treat the fair value with care,2021-07
+HU,Warning,Inflation momentum breakout,6m annualised CPI 8.7% vs YoY 5.3% (z +3.2),2021-07
+CZ,Warning,Inflation momentum breakout,6m annualised CPI 6.2% vs YoY 2.9% (z +2.6),2021-07
+MY,Serious,Fair-value gap,"Policy -178bp vs fair value (z -2.0), too loose: hikes likely, pay",2021-07
+PE,Warning,FX valuation extreme,"REER -13.3% vs 5y average (z -3.4): cheap, constrains cuts",2021-07
+PE,Warning,Inflation momentum breakout,6m annualised CPI 4.4% vs YoY 3.3% (z +2.6),2021-07
+CO,Serious,Fair-value gap,"Policy -181bp vs fair value (z -2.4), too loose: hikes likely, pay",2021-08
+CO,Warning,Models disagree,Ridge 2.78% vs RF 4.33% (-155bp apart): treat the fair value with care,2021-08
+ZA,Serious,Fair-value gap,"Policy -205bp vs fair value (z -2.2), too loose: hikes likely, pay",2021-08
+ZA,Warning,Inflation momentum breakout,6m annualised CPI 7.0% vs YoY 4.7% (z +2.1),2021-08
+HU,Warning,Inflation momentum breakout,6m annualised CPI 7.8% vs YoY 4.6% (z +2.3),2021-08
+PE,Warning,FX valuation extreme,"REER -12.4% vs 5y average (z -3.1): cheap, constrains cuts",2021-08
+PE,Warning,Inflation momentum breakout,6m annualised CPI 4.9% vs YoY 3.8% (z +3.0),2021-08
+CO,Critical,Fair-value gap,"Policy -201bp vs fair value (z -2.6), too loose: hikes likely, pay",2021-09
+CO,Warning,Models disagree,Ridge 2.90% vs RF 4.61% (-171bp apart): treat the fair value with care,2021-09
+ZA,Serious,Fair-value gap,"Policy -208bp vs fair value (z -2.2), too loose: hikes likely, pay",2021-09
+PL,Warning,Models disagree,Ridge 4.54% vs RF 6.64% (-210bp apart): treat the fair value with care,2021-09
+CZ,Serious,Fair-value gap,"Policy -179bp vs fair value (z -2.2), too loose: hikes likely, pay",2021-09
+CZ,Warning,Models disagree,Ridge 1.58% vs RF 3.50% (-192bp apart): treat the fair value with care,2021-09
+CZ,Warning,Inflation momentum breakout,6m annualised CPI 6.4% vs YoY 4.1% (z +2.4),2021-09
+PE,Warning,FX valuation extreme,"REER -14.4% vs 5y average (z -3.5): cheap, constrains cuts",2021-09
+PE,Warning,Inflation momentum breakout,6m annualised CPI 7.2% vs YoY 5.0% (z +4.9),2021-09
+CL,Warning,Models disagree,Ridge 3.72% vs RF 5.82% (-210bp apart): treat the fair value with care,2021-10
+CL,Warning,Inflation momentum breakout,6m annualised CPI 6.3% vs YoY 5.3% (z +2.9),2021-10
+CO,Serious,Fair-value gap,"Policy -168bp vs fair value (z -2.1), too loose: hikes likely, pay",2021-10
+CO,Warning,Models disagree,Ridge 2.90% vs RF 4.45% (-155bp apart): treat the fair value with care,2021-10
+ZA,Serious,Fair-value gap,"Policy -208bp vs fair value (z -2.1), too loose: hikes likely, pay",2021-10
+PL,Warning,Models disagree,Ridge 4.75% vs RF 6.60% (-186bp apart): treat the fair value with care,2021-10
+HU,Warning,Models disagree,Ridge 4.46% vs RF 6.01% (-155bp apart): treat the fair value with care,2021-10
+CZ,Serious,Fair-value gap,"Policy -175bp vs fair value (z -2.1), too loose: hikes likely, pay",2021-10
+CZ,Warning,Models disagree,Ridge 1.88% vs RF 4.62% (-275bp apart): treat the fair value with care,2021-10
+CZ,Warning,Inflation momentum breakout,6m annualised CPI 6.7% vs YoY 4.8% (z +2.3),2021-10
+PE,Warning,FX valuation extreme,"REER -14.8% vs 5y average (z -3.5): cheap, constrains cuts",2021-10
+PE,Warning,Inflation momentum breakout,6m annualised CPI 6.3% vs YoY 5.2% (z +3.0),2021-10
+BR,Warning,Inflation momentum breakout,6m annualised CPI 11.8% vs YoY 10.7% (z +2.2),2021-11
+CL,Warning,Models disagree,Ridge 3.96% vs RF 6.14% (-218bp apart): treat the fair value with care,2021-11
+CL,Warning,Inflation momentum breakout,6m annualised CPI 8.4% vs YoY 6.0% (z +4.3),2021-11
+CO,Warning,Models disagree,Ridge 2.95% vs RF 4.59% (-164bp apart): treat the fair value with care,2021-11
+PL,Warning,Models disagree,Ridge 5.28% vs RF 7.66% (-238bp apart): treat the fair value with care,2021-11
+HU,Warning,Models disagree,Ridge 4.84% vs RF 6.69% (-186bp apart): treat the fair value with care,2021-11
+CZ,Warning,Models disagree,Ridge 2.29% vs RF 5.91% (-362bp apart): treat the fair value with care,2021-11
+CZ,Warning,Inflation momentum breakout,6m annualised CPI 7.7% vs YoY 5.8% (z +2.7),2021-11
+PE,Warning,FX valuation extreme,"REER -12.2% vs 5y average (z -2.8): cheap, constrains cuts",2021-11
+PE,Warning,Inflation momentum breakout,6m annualised CPI 7.8% vs YoY 5.8% (z +3.6),2021-11
+BR,Warning,Inflation momentum breakout,6m annualised CPI 12.1% vs YoY 10.7% (z +2.1),2021-12
+CL,Warning,Models disagree,Ridge 4.09% vs RF 6.84% (-275bp apart): treat the fair value with care,2021-12
+CL,Warning,Inflation momentum breakout,6m annualised CPI 8.9% vs YoY 6.7% (z +3.7),2021-12
+CO,Warning,Models disagree,Ridge 3.07% vs RF 6.05% (-298bp apart): treat the fair value with care,2021-12
+ZA,Serious,Fair-value gap,"Policy -218bp vs fair value (z -2.1), too loose: hikes likely, pay",2021-12
+PL,Warning,Models disagree,Ridge 5.65% vs RF 7.93% (-228bp apart): treat the fair value with care,2021-12
+HU,Warning,Models disagree,Ridge 5.14% vs RF 7.22% (-207bp apart): treat the fair value with care,2021-12
+CZ,Warning,Models disagree,Ridge 2.23% vs RF 5.94% (-371bp apart): treat the fair value with care,2021-12
+CZ,Warning,Inflation momentum breakout,6m annualised CPI 7.4% vs YoY 5.9% (z +2.3),2021-12
+TH,Warning,Inflation momentum breakout,6m annualised CPI 5.5% vs YoY 2.7% (z +2.2),2021-12
+TR,Warning,FX valuation extreme,"REER -28.2% vs 5y average (z -2.0): cheap, constrains cuts",2021-12
+TR,Warning,Inflation momentum breakout,6m annualised CPI 26.8% vs YoY 21.3% (z +2.3),2021-12
+PE,Warning,FX valuation extreme,"REER -11.8% vs 5y average (z -2.7): cheap, constrains cuts",2021-12
+PE,Warning,Inflation momentum breakout,6m annualised CPI 8.0% vs YoY 5.7% (z +3.1),2021-12
+BR,Warning,Inflation momentum breakout,6m annualised CPI 12.5% vs YoY 10.1% (z +2.0),2022-01
+CL,Warning,Models disagree,Ridge 4.14% vs RF 6.63% (-249bp apart): treat the fair value with care,2022-01
+CL,Warning,Inflation momentum breakout,6m annualised CPI 10.4% vs YoY 7.2% (z +3.9),2022-01
+CO,Warning,Models disagree,Ridge 3.21% vs RF 5.83% (-262bp apart): treat the fair value with care,2022-01
+PL,Warning,Models disagree,Ridge 5.76% vs RF 7.65% (-189bp apart): treat the fair value with care,2022-01
+PL,Warning,Inflation momentum breakout,6m annualised CPI 9.3% vs YoY 8.8% (z +2.3),2022-01
+HU,Warning,Models disagree,Ridge 4.93% vs RF 6.52% (-160bp apart): treat the fair value with care,2022-01
+CZ,Warning,Models disagree,Ridge 2.35% vs RF 6.08% (-373bp apart): treat the fair value with care,2022-01
+TR,Warning,FX valuation extreme,"REER -35.0% vs 5y average (z -2.5): cheap, constrains cuts",2022-01
+TR,Warning,Inflation momentum breakout,6m annualised CPI 57.4% vs YoY 36.1% (z +8.6),2022-01
+PE,Warning,FX valuation extreme,"REER -11.0% vs 5y average (z -2.5): cheap, constrains cuts",2022-01
+PE,Warning,Inflation momentum breakout,6m annualised CPI 8.5% vs YoY 6.4% (z +3.0),2022-01
+CL,Warning,Models disagree,Ridge 4.47% vs RF 6.70% (-223bp apart): treat the fair value with care,2022-02
+CL,Warning,Inflation momentum breakout,6m annualised CPI 11.3% vs YoY 7.7% (z +3.6),2022-02
+CO,Warning,Models disagree,Ridge 3.80% vs RF 6.65% (-285bp apart): treat the fair value with care,2022-02
+CO,Warning,Inflation momentum breakout,6m annualised CPI 7.7% vs YoY 6.9% (z +2.1),2022-02
+PL,Warning,Models disagree,Ridge 6.23% vs RF 8.29% (-205bp apart): treat the fair value with care,2022-02
+PL,Warning,Inflation momentum breakout,6m annualised CPI 12.6% vs YoY 9.4% (z +3.3),2022-02
+CZ,Serious,Fair-value gap,"Policy -191bp vs fair value (z -2.1), too loose: hikes likely, pay",2022-02
+CZ,Warning,Models disagree,Ridge 4.11% vs RF 8.70% (-458bp apart): treat the fair value with care,2022-02
+CZ,Warning,Inflation momentum breakout,6m annualised CPI 14.6% vs YoY 9.8% (z +5.7),2022-02
+KR,Warning,Inflation momentum breakout,6m annualised CPI 5.1% vs YoY 3.8% (z +2.5),2022-02
+TH,Serious,Fair-value gap,"Policy -246bp vs fair value (z -2.2), too loose: hikes likely, pay",2022-02
+TH,Warning,Inflation momentum breakout,6m annualised CPI 6.5% vs YoY 3.2% (z +2.4),2022-02
+TR,Warning,Inflation momentum breakout,6m annualised CPI 87.5% vs YoY 48.7% (z +8.3),2022-02
+MX,Warning,Inflation momentum breakout,6m annualised CPI 9.1% vs YoY 7.3% (z +2.1),2022-03
+CL,Warning,Models disagree,Ridge 4.49% vs RF 6.87% (-238bp apart): treat the fair value with care,2022-03
+CL,Warning,Inflation momentum breakout,6m annualised CPI 11.1% vs YoY 7.8% (z +3.0),2022-03
+CO,Serious,Fair-value gap,"Policy -176bp vs fair value (z -2.3), too loose: hikes likely, pay",2022-03
+CO,Warning,Models disagree,Ridge 4.35% vs RF 7.17% (-282bp apart): treat the fair value with care,2022-03
+CO,Warning,Inflation momentum breakout,6m annualised CPI 10.3% vs YoY 8.0% (z +3.1),2022-03
+PL,Warning,Inflation momentum breakout,6m annualised CPI 11.2% vs YoY 8.6% (z +2.4),2022-03
+HU,Warning,Inflation momentum breakout,6m annualised CPI 9.8% vs YoY 8.3% (z +2.6),2022-03
+CZ,Critical,Fair-value gap,"Policy -262bp vs fair value (z -2.8), too loose: hikes likely, pay",2022-03
+CZ,Warning,Models disagree,Ridge 4.77% vs RF 9.47% (-470bp apart): treat the fair value with care,2022-03
+CZ,Warning,Inflation momentum breakout,6m annualised CPI 16.0% vs YoY 11.1% (z +4.5),2022-03
+KR,Warning,Inflation momentum breakout,6m annualised CPI 5.3% vs YoY 3.8% (z +2.3),2022-03
+TH,Critical,Fair-value gap,"Policy -425bp vs fair value (z -3.7), too loose: hikes likely, pay",2022-03
+TH,Warning,Models disagree,Ridge 3.37% vs RF 6.13% (-277bp apart): treat the fair value with care,2022-03
+TH,Warning,Inflation momentum breakout,6m annualised CPI 9.2% vs YoY 5.3% (z +3.1),2022-03
+TR,Warning,Inflation momentum breakout,6m annualised CPI 101.4% vs YoY 54.4% (z +5.7),2022-03
+MX,Warning,Inflation momentum breakout,6m annualised CPI 9.9% vs YoY 7.5% (z +2.3),2022-04
+CL,Warning,Models disagree,Ridge 5.30% vs RF 7.38% (-208bp apart): treat the fair value with care,2022-04
+CL,Warning,Inflation momentum breakout,6m annualised CPI 12.6% vs YoY 9.4% (z +3.2),2022-04
+CO,Warning,Models disagree,Ridge 4.70% vs RF 6.60% (-189bp apart): treat the fair value with care,2022-04
+CO,Warning,Inflation momentum breakout,6m annualised CPI 11.6% vs YoY 8.5% (z +3.3),2022-04
+PL,Warning,Inflation momentum breakout,6m annualised CPI 17.0% vs YoY 11.1% (z +4.1),2022-04
+HU,Warning,Inflation momentum breakout,6m annualised CPI 11.6% vs YoY 8.5% (z +3.1),2022-04
+CZ,Warning,Models disagree,Ridge 5.45% vs RF 8.42% (-297bp apart): treat the fair value with care,2022-04
+CZ,Warning,Inflation momentum breakout,6m annualised CPI 19.3% vs YoY 12.8% (z +4.5),2022-04
+KR,Warning,Inflation momentum breakout,6m annualised CPI 5.8% vs YoY 4.2% (z +2.4),2022-04
+TH,Critical,Fair-value gap,"Policy -437bp vs fair value (z -3.4), too loose: hikes likely, pay",2022-04
+TH,Warning,Models disagree,Ridge 3.75% vs RF 5.99% (-224bp apart): treat the fair value with care,2022-04
+TH,Warning,Inflation momentum breakout,6m annualised CPI 7.2% vs YoY 5.7% (z +2.0),2022-04
+TR,Warning,Inflation momentum breakout,6m annualised CPI 118.6% vs YoY 61.1% (z +4.9),2022-04
+CL,Warning,Models disagree,Ridge 6.04% vs RF 8.38% (-235bp apart): treat the fair value with care,2022-05
+CL,Warning,Inflation momentum breakout,6m annualised CPI 12.7% vs YoY 10.5% (z +2.8),2022-05
+CO,Warning,Models disagree,Ridge 5.34% vs RF 8.07% (-274bp apart): treat the fair value with care,2022-05
+CO,Warning,Inflation momentum breakout,6m annualised CPI 14.4% vs YoY 9.2% (z +3.8),2022-05
+PL,Warning,Inflation momentum breakout,6m annualised CPI 19.0% vs YoY 12.4% (z +3.9),2022-05
+HU,Warning,Models disagree,Ridge 6.78% vs RF 8.37% (-159bp apart): treat the fair value with care,2022-05
+HU,Warning,Inflation momentum breakout,6m annualised CPI 12.7% vs YoY 9.5% (z +3.2),2022-05
+CZ,Warning,Models disagree,Ridge 6.45% vs RF 8.89% (-244bp apart): treat the fair value with care,2022-05
+CZ,Warning,Inflation momentum breakout,6m annualised CPI 20.9% vs YoY 14.1% (z +3.9),2022-05
+ID,Warning,Inflation momentum breakout,6m annualised CPI 6.2% vs YoY 3.5% (z +3.2),2022-05
+KR,Warning,Inflation momentum breakout,6m annualised CPI 6.8% vs YoY 4.8% (z +2.8),2022-05
+TH,Critical,Fair-value gap,"Policy -415bp vs fair value (z -3.0), too loose: hikes likely, pay",2022-05
+TR,Warning,Inflation momentum breakout,6m annualised CPI 139.8% vs YoY 70.0% (z +4.5),2022-05
+PE,Warning,Inflation momentum breakout,6m annualised CPI 8.1% vs YoY 8.0% (z +2.1),2022-05
+PH,Warning,Inflation momentum breakout,6m annualised CPI 7.3% vs YoY 4.9% (z +2.2),2022-05
+CL,Warning,Models disagree,Ridge 6.67% vs RF 9.40% (-273bp apart): treat the fair value with care,2022-06
+CL,Warning,Inflation momentum breakout,6m annualised CPI 14.3% vs YoY 11.5% (z +2.9),2022-06
+CO,Warning,Models disagree,Ridge 5.60% vs RF 8.79% (-319bp apart): treat the fair value with care,2022-06
+CO,Warning,Inflation momentum breakout,6m annualised CPI 15.2% vs YoY 9.1% (z +3.4),2022-06
+ZA,Serious,Fair-value gap,"Policy -252bp vs fair value (z -2.1), too loose: hikes likely, pay",2022-06
+ZA,Warning,Inflation momentum breakout,6m annualised CPI 7.6% vs YoY 6.5% (z +2.1),2022-06
+PL,Warning,Inflation momentum breakout,6m annualised CPI 20.7% vs YoY 14.0% (z +3.5),2022-06
+HU,Warning,Models disagree,Ridge 7.65% vs RF 9.99% (-233bp apart): treat the fair value with care,2022-06
+HU,Warning,Inflation momentum breakout,6m annualised CPI 14.9% vs YoY 10.7% (z +3.5),2022-06
+CZ,Warning,Models disagree,Ridge 7.44% vs RF 9.92% (-248bp apart): treat the fair value with care,2022-06
+CZ,Warning,Inflation momentum breakout,6m annualised CPI 24.9% vs YoY 15.8% (z +4.0),2022-06
+ID,Warning,Inflation momentum breakout,6m annualised CPI 6.1% vs YoY 3.5% (z +2.8),2022-06
+KR,Serious,Fair-value gap,"Policy -407bp vs fair value (z -2.4), too loose: hikes likely, pay",2022-06
+KR,Warning,Models disagree,Ridge 4.43% vs RF 7.21% (-278bp apart): treat the fair value with care,2022-06
+KR,Warning,Inflation momentum breakout,6m annualised CPI 7.1% vs YoY 5.3% (z +2.7),2022-06
+TH,Critical,Fair-value gap,"Policy -569bp vs fair value (z -3.8), too loose: hikes likely, pay",2022-06
+TH,Warning,Models disagree,Ridge 5.32% vs RF 7.06% (-174bp apart): treat the fair value with care,2022-06
+TH,Warning,Inflation momentum breakout,6m annualised CPI 8.7% vs YoY 7.1% (z +2.2),2022-06
+TR,Warning,Inflation momentum breakout,6m annualised CPI 137.3% vs YoY 73.5% (z +3.4),2022-06
+CL,Warning,Inflation momentum breakout,6m annualised CPI 14.6% vs YoY 12.5% (z +2.7),2022-07
+CO,Warning,Models disagree,Ridge 6.15% vs RF 8.20% (-205bp apart): treat the fair value with care,2022-07
+CO,Warning,Inflation momentum breakout,6m annualised CPI 14.7% vs YoY 9.7% (z +2.7),2022-07
+ZA,Warning,Inflation momentum breakout,6m annualised CPI 8.8% vs YoY 7.5% (z +2.6),2022-07
+PL,Warning,Inflation momentum breakout,6m annualised CPI 22.1% vs YoY 15.6% (z +3.3),2022-07
+HU,Warning,Inflation momentum breakout,6m annualised CPI 17.7% vs YoY 11.7% (z +3.8),2022-07
+CZ,Warning,Inflation momentum breakout,6m annualised CPI 28.0% vs YoY 17.1% (z +3.8),2022-07
+ID,Critical,Fair-value gap,"Policy -193bp vs fair value (z -3.0), too loose: hikes likely, pay",2022-07
+ID,Warning,Inflation momentum breakout,6m annualised CPI 6.7% vs YoY 4.3% (z +2.9),2022-07
+KR,Serious,Fair-value gap,"Policy -403bp vs fair value (z -2.3), too loose: hikes likely, pay",2022-07
+KR,Warning,Models disagree,Ridge 4.71% vs RF 7.85% (-314bp apart): treat the fair value with care,2022-07
+KR,Warning,Inflation momentum breakout,6m annualised CPI 8.2% vs YoY 6.0% (z +2.9),2022-07
+TH,Critical,Fair-value gap,"Policy -557bp vs fair value (z -3.4), too loose: hikes likely, pay",2022-07
+TH,Warning,Models disagree,Ridge 5.28% vs RF 6.87% (-159bp apart): treat the fair value with care,2022-07
+TH,Warning,Inflation momentum breakout,6m annualised CPI 11.5% vs YoY 7.6% (z +2.8),2022-07
+MY,Serious,Fair-value gap,"Policy -221bp vs fair value (z -2.3), too loose: hikes likely, pay",2022-07
+PE,Warning,Inflation momentum breakout,6m annualised CPI 9.1% vs YoY 8.8% (z +2.1),2022-07
+PH,Warning,Inflation momentum breakout,6m annualised CPI 8.1% vs YoY 6.1% (z +2.4),2022-07
+CL,Warning,Inflation momentum breakout,6m annualised CPI 15.0% vs YoY 13.1% (z +2.5),2022-08
+CO,Warning,Models disagree,Ridge 6.23% vs RF 8.68% (-245bp apart): treat the fair value with care,2022-08
+ZA,Warning,Inflation momentum breakout,6m annualised CPI 11.4% vs YoY 7.8% (z +3.8),2022-08
+PL,Warning,Inflation momentum breakout,6m annualised CPI 18.8% vs YoY 15.7% (z +2.2),2022-08
+HU,Warning,Inflation momentum breakout,6m annualised CPI 19.9% vs YoY 13.7% (z +3.7),2022-08
+CZ,Warning,Inflation momentum breakout,6m annualised CPI 20.6% vs YoY 17.6% (z +2.0),2022-08
+ID,Critical,Fair-value gap,"Policy -199bp vs fair value (z -2.9), too loose: hikes likely, pay",2022-08
+ID,Warning,Inflation momentum breakout,6m annualised CPI 6.6% vs YoY 4.9% (z +2.6),2022-08
+KR,Serious,Fair-value gap,"Policy -406bp vs fair value (z -2.2), too loose: hikes likely, pay",2022-08
+KR,Warning,Models disagree,Ridge 4.92% vs RF 8.20% (-328bp apart): treat the fair value with care,2022-08
+KR,Warning,Inflation momentum breakout,6m annualised CPI 7.5% vs YoY 6.3% (z +2.3),2022-08
+TH,Critical,Fair-value gap,"Policy -516bp vs fair value (z -2.9), too loose: hikes likely, pay",2022-08
+TH,Warning,Models disagree,Ridge 4.97% vs RF 6.86% (-188bp apart): treat the fair value with care,2022-08
+MY,Critical,Fair-value gap,"Policy -287bp vs fair value (z -2.9), too loose: hikes likely, pay",2022-08
+PE,Warning,Inflation momentum breakout,6m annualised CPI 11.1% vs YoY 8.7% (z +2.7),2022-08
+CL,Warning,Inflation momentum breakout,6m annualised CPI 17.2% vs YoY 14.1% (z +2.7),2022-09
+CO,Serious,Fair-value gap,"Policy +193bp vs fair value (z +2.4), too tight: cuts likely, receive",2022-09
+CO,Warning,Models disagree,Ridge 6.93% vs RF 9.20% (-227bp apart): treat the fair value with care,2022-09
+ZA,Warning,Inflation momentum breakout,6m annualised CPI 10.6% vs YoY 7.7% (z +2.8),2022-09
+PL,Warning,Inflation momentum breakout,6m annualised CPI 21.5% vs YoY 16.2% (z +2.4),2022-09
+HU,Warning,Inflation momentum breakout,6m annualised CPI 21.6% vs YoY 15.6% (z +3.4),2022-09
+ID,Serious,Fair-value gap,"Policy -155bp vs fair value (z -2.1), too loose: hikes likely, pay",2022-09
+ID,Warning,Inflation momentum breakout,6m annualised CPI 6.0% vs YoY 4.7% (z +2.0),2022-09
+KR,Warning,Models disagree,Ridge 4.79% vs RF 7.54% (-275bp apart): treat the fair value with care,2022-09
+TH,Critical,Fair-value gap,"Policy -522bp vs fair value (z -2.7), too loose: hikes likely, pay",2022-09
+TH,Warning,Models disagree,Ridge 5.16% vs RF 7.27% (-212bp apart): treat the fair value with care,2022-09
+MY,Critical,Fair-value gap,"Policy -282bp vs fair value (z -2.7), too loose: hikes likely, pay",2022-09
+PE,Warning,Inflation momentum breakout,6m annualised CPI 11.8% vs YoY 8.4% (z +2.7),2022-09
+PH,Warning,Inflation momentum breakout,6m annualised CPI 8.2% vs YoY 6.3% (z +2.0),2022-09
+CO,Critical,Fair-value gap,"Policy +285bp vs fair value (z +3.4), too tight: cuts likely, receive",2022-10
+CO,Warning,Models disagree,Ridge 7.17% vs RF 9.13% (-196bp apart): treat the fair value with care,2022-10
+PL,Warning,Models disagree,Ridge 10.72% vs RF 8.77% (+195bp apart): treat the fair value with care,2022-10
+HU,Warning,Models disagree,Ridge 12.23% vs RF 9.15% (+308bp apart): treat the fair value with care,2022-10
+HU,Warning,Inflation momentum breakout,6m annualised CPI 29.3% vs YoY 20.1% (z +4.4),2022-10
+ID,Serious,Fair-value gap,"Policy -153bp vs fair value (z -2.1), too loose: hikes likely, pay",2022-10
+ID,Warning,Inflation momentum breakout,6m annualised CPI 7.5% vs YoY 6.0% (z +2.7),2022-10
+KR,Warning,Models disagree,Ridge 4.38% vs RF 6.38% (-200bp apart): treat the fair value with care,2022-10
+TH,Serious,Fair-value gap,"Policy -436bp vs fair value (z -2.1), too loose: hikes likely, pay",2022-10
+MY,Serious,Fair-value gap,"Policy -253bp vs fair value (z -2.3), too loose: hikes likely, pay",2022-10
+CO,Critical,Fair-value gap,"Policy +242bp vs fair value (z +2.6), too tight: cuts likely, receive",2022-11
+CO,Warning,Models disagree,Ridge 7.66% vs RF 9.49% (-183bp apart): treat the fair value with care,2022-11
+PL,Warning,Models disagree,Ridge 11.53% vs RF 9.46% (+207bp apart): treat the fair value with care,2022-11
+HU,Warning,Models disagree,Ridge 13.05% vs RF 9.65% (+340bp apart): treat the fair value with care,2022-11
+HU,Warning,Inflation momentum breakout,6m annualised CPI 30.2% vs YoY 21.1% (z +3.6),2022-11
+KR,Warning,Models disagree,Ridge 4.82% vs RF 6.65% (-183bp apart): treat the fair value with care,2022-11
+MY,Serious,Fair-value gap,"Policy -233bp vs fair value (z -2.0), too loose: hikes likely, pay",2022-11
+CO,Critical,Fair-value gap,"Policy +317bp vs fair value (z +3.3), too tight: cuts likely, receive",2022-12
+PL,Warning,Models disagree,Ridge 11.99% vs RF 9.48% (+251bp apart): treat the fair value with care,2022-12
+HU,Warning,Models disagree,Ridge 14.54% vs RF 9.60% (+494bp apart): treat the fair value with care,2022-12
+HU,Warning,Inflation momentum breakout,6m annualised CPI 30.6% vs YoY 22.5% (z +3.1),2022-12
+CZ,Serious,Fair-value gap,"Policy -228bp vs fair value (z -2.1), too loose: hikes likely, pay",2022-12
+MY,Serious,Fair-value gap,"Policy -244bp vs fair value (z -2.1), too loose: hikes likely, pay",2022-12
+PH,Warning,Inflation momentum breakout,6m annualised CPI 9.2% vs YoY 8.0% (z +2.0),2022-12
+CO,Critical,Fair-value gap,"Policy +356bp vs fair value (z +3.4), too tight: cuts likely, receive",2023-01
+PL,Warning,Models disagree,Ridge 11.76% vs RF 9.50% (+225bp apart): treat the fair value with care,2023-01
+HU,Warning,Models disagree,Ridge 15.45% vs RF 9.83% (+562bp apart): treat the fair value with care,2023-01
+HU,Warning,Inflation momentum breakout,6m annualised CPI 31.8% vs YoY 24.5% (z +2.8),2023-01
+CO,Critical,Fair-value gap,"Policy +328bp vs fair value (z +2.9), too tight: cuts likely, receive",2023-02
+PL,Warning,Models disagree,Ridge 12.35% vs RF 9.81% (+254bp apart): treat the fair value with care,2023-02
+HU,Warning,Models disagree,Ridge 16.26% vs RF 9.99% (+627bp apart): treat the fair value with care,2023-02
+HU,Warning,Inflation momentum breakout,6m annualised CPI 31.8% vs YoY 25.7% (z +2.5),2023-02
+CZ,Critical,Fair-value gap,"Policy -358bp vs fair value (z -3.1), too loose: hikes likely, pay",2023-02
+CZ,Warning,FX valuation extreme,"REER +21.5% vs 5y average (z +2.2): rich, room to cut",2023-02
+PH,Warning,Inflation momentum breakout,6m annualised CPI 9.9% vs YoY 8.7% (z +2.1),2023-02
+BR,Warning,Models disagree,Ridge 13.80% vs RF 11.76% (+203bp apart): treat the fair value with care,2023-03
+CO,Critical,Fair-value gap,"Policy +325bp vs fair value (z +2.7), too tight: cuts likely, receive",2023-03
+PL,Warning,Models disagree,Ridge 13.22% vs RF 9.82% (+339bp apart): treat the fair value with care,2023-03
+HU,Warning,Models disagree,Ridge 16.96% vs RF 9.62% (+734bp apart): treat the fair value with care,2023-03
+CZ,Critical,Fair-value gap,"Policy -381bp vs fair value (z -3.1), too loose: hikes likely, pay",2023-03
+CZ,Warning,FX valuation extreme,"REER +22.2% vs 5y average (z +2.2): rich, room to cut",2023-03
+BR,Warning,Models disagree,Ridge 13.54% vs RF 9.59% (+394bp apart): treat the fair value with care,2023-04
+CO,Serious,Fair-value gap,"Policy +315bp vs fair value (z +2.4), too tight: cuts likely, receive",2023-04
+PL,Warning,Models disagree,Ridge 12.36% vs RF 9.66% (+270bp apart): treat the fair value with care,2023-04
+HU,Warning,Models disagree,Ridge 16.33% vs RF 9.89% (+644bp apart): treat the fair value with care,2023-04
+CZ,Serious,Fair-value gap,"Policy -302bp vs fair value (z -2.3), too loose: hikes likely, pay",2023-04
+CZ,Warning,FX valuation extreme,"REER +21.7% vs 5y average (z +2.1): rich, room to cut",2023-04
+BR,Warning,Models disagree,Ridge 13.97% vs RF 9.64% (+434bp apart): treat the fair value with care,2023-05
+MX,Warning,FX valuation extreme,"REER +19.0% vs 5y average (z +2.0): rich, room to cut",2023-05
+CO,Serious,Fair-value gap,"Policy +323bp vs fair value (z +2.4), too tight: cuts likely, receive",2023-05
+PL,Warning,Models disagree,Ridge 12.48% vs RF 10.22% (+226bp apart): treat the fair value with care,2023-05
+HU,Warning,Models disagree,Ridge 16.53% vs RF 9.87% (+666bp apart): treat the fair value with care,2023-05
+CZ,Serious,Fair-value gap,"Policy -316bp vs fair value (z -2.3), too loose: hikes likely, pay",2023-05
+CZ,Warning,FX valuation extreme,"REER +22.9% vs 5y average (z +2.3): rich, room to cut",2023-05
+BR,Warning,Models disagree,Ridge 14.15% vs RF 9.69% (+446bp apart): treat the fair value with care,2023-06
+MX,Warning,FX valuation extreme,"REER +21.0% vs 5y average (z +2.2): rich, room to cut",2023-06
+CO,Serious,Fair-value gap,"Policy +327bp vs fair value (z +2.3), too tight: cuts likely, receive",2023-06
+PL,Warning,Models disagree,Ridge 12.25% vs RF 10.47% (+178bp apart): treat the fair value with care,2023-06
+HU,Warning,Models disagree,Ridge 15.93% vs RF 9.77% (+616bp apart): treat the fair value with care,2023-06
+CZ,Serious,Fair-value gap,"Policy -346bp vs fair value (z -2.4), too loose: hikes likely, pay",2023-06
+CZ,Warning,FX valuation extreme,"REER +21.6% vs 5y average (z +2.1): rich, room to cut",2023-06
+BR,Warning,Models disagree,Ridge 13.94% vs RF 10.18% (+376bp apart): treat the fair value with care,2023-07
+MX,Warning,FX valuation extreme,"REER +24.4% vs 5y average (z +2.5): rich, room to cut",2023-07
+CO,Serious,Fair-value gap,"Policy +312bp vs fair value (z +2.1), too tight: cuts likely, receive",2023-07
+HU,Warning,Models disagree,Ridge 15.30% vs RF 9.96% (+534bp apart): treat the fair value with care,2023-07
+CZ,Warning,FX valuation extreme,"REER +21.4% vs 5y average (z +2.0): rich, room to cut",2023-07
+KR,Warning,Models disagree,Ridge 5.77% vs RF 4.26% (+152bp apart): treat the fair value with care,2023-07
+BR,Warning,Models disagree,Ridge 13.98% vs RF 11.14% (+284bp apart): treat the fair value with care,2023-08
+MX,Warning,FX valuation extreme,"REER +26.2% vs 5y average (z +2.7): rich, room to cut",2023-08
+HU,Warning,Models disagree,Ridge 14.84% vs RF 9.66% (+518bp apart): treat the fair value with care,2023-08
+CZ,Warning,FX valuation extreme,"REER +21.3% vs 5y average (z +2.0): rich, room to cut",2023-08
+ID,Warning,Models disagree,Ridge 6.84% vs RF 4.95% (+189bp apart): treat the fair value with care,2023-08
+PH,Warning,Inflation momentum breakout,6m annualised CPI -0.3% vs YoY 4.7% (z -2.1),2023-08
+BR,Warning,Models disagree,Ridge 13.95% vs RF 11.01% (+294bp apart): treat the fair value with care,2023-09
+MX,Warning,FX valuation extreme,"REER +26.3% vs 5y average (z +2.7): rich, room to cut",2023-09
+HU,Warning,Models disagree,Ridge 14.88% vs RF 9.29% (+558bp apart): treat the fair value with care,2023-09
+ID,Warning,Models disagree,Ridge 6.95% vs RF 5.36% (+159bp apart): treat the fair value with care,2023-09
+TH,Warning,Models disagree,Ridge 5.05% vs RF 3.50% (+155bp apart): treat the fair value with care,2023-09
+CN,Warning,Models disagree,Ridge 5.91% vs RF 4.34% (+156bp apart): treat the fair value with care,2023-09
+BR,Warning,Models disagree,Ridge 13.78% vs RF 11.89% (+190bp apart): treat the fair value with care,2023-10
+MX,Warning,FX valuation extreme,"REER +24.5% vs 5y average (z +2.4): rich, room to cut",2023-10
+PL,Warning,Models disagree,Ridge 10.23% vs RF 8.36% (+187bp apart): treat the fair value with care,2023-10
+HU,Warning,Models disagree,Ridge 14.03% vs RF 9.80% (+423bp apart): treat the fair value with care,2023-10
+ID,Warning,Models disagree,Ridge 6.77% vs RF 4.55% (+223bp apart): treat the fair value with care,2023-10
+CN,Warning,Models disagree,Ridge 5.90% vs RF 4.21% (+169bp apart): treat the fair value with care,2023-10
+BR,Warning,Models disagree,Ridge 13.50% vs RF 10.93% (+256bp apart): treat the fair value with care,2023-11
+MX,Warning,Models disagree,Ridge 9.55% vs RF 8.00% (+155bp apart): treat the fair value with care,2023-11
+HU,Warning,Models disagree,Ridge 13.37% vs RF 9.51% (+386bp apart): treat the fair value with care,2023-11
+ID,Warning,Models disagree,Ridge 6.90% vs RF 4.54% (+236bp apart): treat the fair value with care,2023-11
+CN,Warning,Models disagree,Ridge 5.78% vs RF 4.17% (+161bp apart): treat the fair value with care,2023-11
+BR,Warning,Models disagree,Ridge 13.36% vs RF 10.18% (+318bp apart): treat the fair value with care,2023-12
+MX,Warning,FX valuation extreme,"REER +23.7% vs 5y average (z +2.3): rich, room to cut",2023-12
+HU,Warning,Models disagree,Ridge 13.00% vs RF 8.83% (+416bp apart): treat the fair value with care,2023-12
+ID,Warning,Models disagree,Ridge 6.98% vs RF 4.65% (+233bp apart): treat the fair value with care,2023-12
+PE,Warning,Inflation momentum breakout,6m annualised CPI 0.3% vs YoY 3.6% (z -2.3),2023-12
+BR,Warning,Models disagree,Ridge 13.39% vs RF 10.70% (+269bp apart): treat the fair value with care,2024-01
+MX,Warning,FX valuation extreme,"REER +24.3% vs 5y average (z +2.3): rich, room to cut",2024-01
+HU,Warning,Models disagree,Ridge 12.21% vs RF 7.21% (+501bp apart): treat the fair value with care,2024-01
+ID,Warning,Models disagree,Ridge 6.94% vs RF 4.56% (+238bp apart): treat the fair value with care,2024-01
+BR,Warning,Models disagree,Ridge 13.39% vs RF 10.37% (+302bp apart): treat the fair value with care,2024-02
+MX,Warning,FX valuation extreme,"REER +25.8% vs 5y average (z +2.5): rich, room to cut",2024-02
+PL,Warning,Models disagree,Ridge 8.96% vs RF 6.72% (+224bp apart): treat the fair value with care,2024-02
+HU,Warning,Models disagree,Ridge 11.82% vs RF 6.14% (+569bp apart): treat the fair value with care,2024-02
+CZ,Warning,Models disagree,Ridge 6.15% vs RF 3.81% (+234bp apart): treat the fair value with care,2024-02
+IN,Warning,Inflation momentum breakout,6m annualised CPI -0.8% vs YoY 5.1% (z -2.2),2024-02
+ID,Warning,Models disagree,Ridge 6.74% vs RF 4.39% (+235bp apart): treat the fair value with care,2024-02
+KR,Warning,Models disagree,Ridge 5.77% vs RF 4.17% (+160bp apart): treat the fair value with care,2024-02
+PE,Warning,Inflation momentum breakout,6m annualised CPI 0.7% vs YoY 3.0% (z -2.0),2024-02
+BR,Warning,Models disagree,Ridge 13.30% vs RF 10.73% (+258bp apart): treat the fair value with care,2024-03
+MX,Warning,FX valuation extreme,"REER +24.8% vs 5y average (z +2.3): rich, room to cut",2024-03
+PL,Warning,Models disagree,Ridge 8.96% vs RF 5.20% (+377bp apart): treat the fair value with care,2024-03
+HU,Warning,Models disagree,Ridge 11.66% vs RF 6.04% (+562bp apart): treat the fair value with care,2024-03
+CZ,Warning,Models disagree,Ridge 5.72% vs RF 3.82% (+191bp apart): treat the fair value with care,2024-03
+ID,Warning,Models disagree,Ridge 6.94% vs RF 4.46% (+248bp apart): treat the fair value with care,2024-03
+CN,Warning,Models disagree,Ridge 5.88% vs RF 4.25% (+163bp apart): treat the fair value with care,2024-03
+BR,Warning,Models disagree,Ridge 12.75% vs RF 9.53% (+323bp apart): treat the fair value with care,2024-04
+MX,Warning,FX valuation extreme,"REER +26.4% vs 5y average (z +2.5): rich, room to cut",2024-04
+ZA,Warning,Models disagree,Ridge 8.83% vs RF 7.33% (+150bp apart): treat the fair value with care,2024-04
+PL,Warning,Models disagree,Ridge 7.92% vs RF 4.92% (+300bp apart): treat the fair value with care,2024-04
+HU,Warning,Models disagree,Ridge 11.29% vs RF 6.15% (+514bp apart): treat the fair value with care,2024-04
+ID,Warning,Models disagree,Ridge 6.93% vs RF 5.09% (+185bp apart): treat the fair value with care,2024-04
+BR,Warning,Models disagree,Ridge 12.53% vs RF 9.25% (+328bp apart): treat the fair value with care,2024-05
+MX,Warning,FX valuation extreme,"REER +26.6% vs 5y average (z +2.5): rich, room to cut",2024-05
+PL,Warning,Models disagree,Ridge 7.88% vs RF 5.74% (+214bp apart): treat the fair value with care,2024-05
+HU,Warning,Models disagree,Ridge 11.15% vs RF 6.32% (+482bp apart): treat the fair value with care,2024-05
+ID,Warning,Models disagree,Ridge 6.75% vs RF 4.84% (+191bp apart): treat the fair value with care,2024-05
+BR,Warning,Models disagree,Ridge 12.49% vs RF 9.35% (+315bp apart): treat the fair value with care,2024-06
+MX,Warning,FX valuation extreme,"REER +25.4% vs 5y average (z +2.3): rich, room to cut",2024-06
+PL,Warning,Models disagree,Ridge 7.52% vs RF 5.03% (+249bp apart): treat the fair value with care,2024-06
+HU,Warning,Models disagree,Ridge 10.68% vs RF 6.80% (+388bp apart): treat the fair value with care,2024-06
+ID,Warning,Models disagree,Ridge 6.66% vs RF 4.49% (+216bp apart): treat the fair value with care,2024-06
+BR,Warning,Models disagree,Ridge 12.25% vs RF 9.88% (+237bp apart): treat the fair value with care,2024-07
+PL,Warning,Models disagree,Ridge 7.07% vs RF 5.18% (+188bp apart): treat the fair value with care,2024-07
+HU,Warning,Models disagree,Ridge 9.99% vs RF 6.13% (+386bp apart): treat the fair value with care,2024-07
+ID,Warning,Models disagree,Ridge 6.29% vs RF 4.39% (+189bp apart): treat the fair value with care,2024-07
+BR,Warning,Models disagree,Ridge 12.40% vs RF 9.97% (+243bp apart): treat the fair value with care,2024-08
+PL,Warning,FX valuation extreme,"REER +18.4% vs 5y average (z +2.0): rich, room to cut",2024-08
+HU,Warning,Models disagree,Ridge 9.73% vs RF 6.66% (+307bp apart): treat the fair value with care,2024-08
+ID,Warning,Models disagree,Ridge 6.01% vs RF 4.39% (+162bp apart): treat the fair value with care,2024-08
+BR,Warning,Models disagree,Ridge 12.25% vs RF 9.80% (+245bp apart): treat the fair value with care,2024-09
+MX,Warning,Models disagree,Ridge 8.85% vs RF 7.09% (+177bp apart): treat the fair value with care,2024-09
+ZA,Warning,Models disagree,Ridge 8.11% vs RF 6.38% (+173bp apart): treat the fair value with care,2024-09
+HU,Warning,Models disagree,Ridge 9.11% vs RF 5.90% (+321bp apart): treat the fair value with care,2024-09
+ID,Warning,Models disagree,Ridge 6.03% vs RF 4.41% (+162bp apart): treat the fair value with care,2024-09
+BR,Warning,Models disagree,Ridge 12.38% vs RF 10.46% (+193bp apart): treat the fair value with care,2024-10
+ZA,Warning,Models disagree,Ridge 7.98% vs RF 5.77% (+221bp apart): treat the fair value with care,2024-10
+HU,Warning,Models disagree,Ridge 7.98% vs RF 4.98% (+301bp apart): treat the fair value with care,2024-10
+ID,Warning,Inflation momentum breakout,6m annualised CPI -0.4% vs YoY 1.8% (z -2.2),2024-10
+MX,Warning,Models disagree,Ridge 8.62% vs RF 6.94% (+168bp apart): treat the fair value with care,2024-11
+ZA,Warning,Models disagree,Ridge 7.73% vs RF 5.42% (+231bp apart): treat the fair value with care,2024-11
+ZA,Warning,Inflation momentum breakout,6m annualised CPI 1.6% vs YoY 2.8% (z -2.1),2024-11
+HU,Warning,Models disagree,Ridge 7.56% vs RF 5.28% (+228bp apart): treat the fair value with care,2024-11
+ID,Warning,Inflation momentum breakout,6m annualised CPI -0.7% vs YoY 1.7% (z -2.3),2024-11
+BR,Warning,Models disagree,Ridge 12.59% vs RF 11.04% (+154bp apart): treat the fair value with care,2024-12
+MX,Warning,Models disagree,Ridge 8.46% vs RF 6.87% (+160bp apart): treat the fair value with care,2024-12
+ZA,Warning,Models disagree,Ridge 7.67% vs RF 5.25% (+242bp apart): treat the fair value with care,2024-12
+ZA,Warning,Inflation momentum breakout,6m annualised CPI 1.2% vs YoY 2.9% (z -2.2),2024-12
+MX,Warning,Models disagree,Ridge 8.45% vs RF 6.66% (+179bp apart): treat the fair value with care,2025-01
+ZA,Warning,Models disagree,Ridge 7.63% vs RF 5.57% (+206bp apart): treat the fair value with care,2025-01
+MX,Warning,Models disagree,Ridge 8.08% vs RF 5.88% (+220bp apart): treat the fair value with care,2025-02
+ZA,Warning,Models disagree,Ridge 7.69% vs RF 5.71% (+199bp apart): treat the fair value with care,2025-02
+MX,Warning,Models disagree,Ridge 7.88% vs RF 5.72% (+216bp apart): treat the fair value with care,2025-03
+ZA,Warning,Models disagree,Ridge 7.66% vs RF 5.76% (+190bp apart): treat the fair value with care,2025-03
+ID,Warning,Inflation momentum breakout,6m annualised CPI -1.1% vs YoY -0.1% (z -2.1),2025-03
+MX,Warning,Models disagree,Ridge 7.91% vs RF 5.90% (+201bp apart): treat the fair value with care,2025-04
+ZA,Warning,Models disagree,Ridge 7.46% vs RF 5.65% (+182bp apart): treat the fair value with care,2025-04
+IN,Warning,Inflation momentum breakout,6m annualised CPI -1.8% vs YoY 3.6% (z -2.0),2025-04
+MX,Warning,Models disagree,Ridge 7.83% vs RF 6.20% (+163bp apart): treat the fair value with care,2025-05
+ZA,Warning,Models disagree,Ridge 7.13% vs RF 5.62% (+151bp apart): treat the fair value with care,2025-05
+IN,Warning,Inflation momentum breakout,6m annualised CPI -4.0% vs YoY 3.3% (z -2.5),2025-05
+ZA,Warning,Models disagree,Ridge 7.11% vs RF 5.57% (+153bp apart): treat the fair value with care,2025-06
+CZ,Warning,Models disagree,Ridge 2.29% vs RF 3.80% (-151bp apart): treat the fair value with care,2025-06
+CZ,Warning,Models disagree,Ridge 2.48% vs RF 4.06% (-158bp apart): treat the fair value with care,2025-07
+CN,Warning,FX valuation extreme,"REER -11.7% vs 5y average (z -2.0): cheap, constrains cuts",2025-07
+MX,Warning,Models disagree,Ridge 7.90% vs RF 6.17% (+173bp apart): treat the fair value with care,2025-08
+MX,Warning,Models disagree,Ridge 7.76% vs RF 6.15% (+161bp apart): treat the fair value with care,2025-09
+ZA,Warning,Models disagree,Ridge 7.18% vs RF 5.64% (+154bp apart): treat the fair value with care,2025-09
+CZ,Warning,Models disagree,Ridge 2.30% vs RF 3.81% (-151bp apart): treat the fair value with care,2025-10
+MX,Warning,Models disagree,Ridge 7.80% vs RF 6.25% (+156bp apart): treat the fair value with care,2025-11
+ZA,Warning,Models disagree,Ridge 7.06% vs RF 5.43% (+163bp apart): treat the fair value with care,2025-11
+PE,Warning,FX valuation extreme,"REER +12.3% vs 5y average (z +2.4): rich, room to cut",2025-11
+MX,Warning,Models disagree,Ridge 7.88% vs RF 6.34% (+154bp apart): treat the fair value with care,2025-12
+ZA,Warning,Models disagree,Ridge 7.04% vs RF 5.43% (+161bp apart): treat the fair value with care,2025-12
+CZ,Warning,Models disagree,Ridge 2.28% vs RF 3.81% (-152bp apart): treat the fair value with care,2025-12
+PE,Warning,FX valuation extreme,"REER +13.5% vs 5y average (z +2.6): rich, room to cut",2025-12
+MX,Warning,Models disagree,Ridge 7.82% vs RF 6.32% (+150bp apart): treat the fair value with care,2026-01
+ZA,Warning,Models disagree,Ridge 7.14% vs RF 5.55% (+159bp apart): treat the fair value with care,2026-01
+MY,Warning,FX valuation extreme,"REER +7.5% vs 5y average (z +2.2): rich, room to cut",2026-01
+PE,Warning,FX valuation extreme,"REER +12.7% vs 5y average (z +2.4): rich, room to cut",2026-01
+MX,Warning,Models disagree,Ridge 7.81% vs RF 6.10% (+171bp apart): treat the fair value with care,2026-02
+ZA,Warning,Models disagree,Ridge 7.21% vs RF 5.65% (+155bp apart): treat the fair value with care,2026-02
+CZ,Warning,Models disagree,Ridge 2.08% vs RF 3.79% (-171bp apart): treat the fair value with care,2026-02
+IN,Warning,FX valuation extreme,"REER -7.2% vs 5y average (z -2.1): cheap, constrains cuts",2026-02
+MY,Warning,FX valuation extreme,"REER +8.9% vs 5y average (z +2.5): rich, room to cut",2026-02
+PE,Warning,FX valuation extreme,"REER +11.8% vs 5y average (z +2.2): rich, room to cut",2026-02
+BR,Warning,Models disagree,Ridge 12.40% vs RF 9.93% (+247bp apart): treat the fair value with care,2026-03
+ZA,Warning,Models disagree,Ridge 7.00% vs RF 5.39% (+160bp apart): treat the fair value with care,2026-03
+CZ,Warning,Models disagree,Ridge 1.77% vs RF 3.79% (-201bp apart): treat the fair value with care,2026-03
+IN,Warning,FX valuation extreme,"REER -8.3% vs 5y average (z -2.3): cheap, constrains cuts",2026-03
+MY,Warning,FX valuation extreme,"REER +10.6% vs 5y average (z +2.9): rich, room to cut",2026-03
+CN,Warning,Inflation momentum breakout,6m annualised CPI 2.7% vs YoY 1.3% (z +3.0),2026-03
+CZ,Warning,Models disagree,Ridge 1.85% vs RF 3.67% (-181bp apart): treat the fair value with care,2026-04
+IN,Warning,FX valuation extreme,"REER -9.1% vs 5y average (z -2.5): cheap, constrains cuts",2026-04
+MY,Warning,FX valuation extreme,"REER +10.8% vs 5y average (z +2.9): rich, room to cut",2026-04
+PE,Warning,Inflation momentum breakout,6m annualised CPI 7.0% vs YoY 3.8% (z +2.1),2026-04
+PH,Warning,Inflation momentum breakout,6m annualised CPI 7.1% vs YoY 4.1% (z +2.2),2026-04
+CZ,Warning,Models disagree,Ridge 1.96% vs RF 3.67% (-171bp apart): treat the fair value with care,2026-05
+IN,Warning,FX valuation extreme,"REER -10.5% vs 5y average (z -2.8): cheap, constrains cuts",2026-05
+TH,Warning,Inflation momentum breakout,6m annualised CPI 6.2% vs YoY 2.9% (z +4.5),2026-05
+MY,Warning,FX valuation extreme,"REER +9.5% vs 5y average (z +2.5): rich, room to cut",2026-05
+MY,Warning,Inflation momentum breakout,6m annualised CPI 2.7% vs YoY 1.9% (z +2.1),2026-05
+PE,Warning,Inflation momentum breakout,6m annualised CPI 8.4% vs YoY 4.0% (z +2.7),2026-05
+PH,Warning,Inflation momentum breakout,6m annualised CPI 12.7% vs YoY 7.2% (z +5.2),2026-05
+CZ,Warning,Models disagree,Ridge 1.78% vs RF 3.62% (-185bp apart): treat the fair value with care,2026-06
+IN,Warning,FX valuation extreme,"REER -12.0% vs 5y average (z -3.1): cheap, constrains cuts",2026-06
+KR,Warning,Inflation momentum breakout,6m annualised CPI 4.7% vs YoY 3.1% (z +2.3),2026-06
+TH,Warning,Inflation momentum breakout,6m annualised CPI 6.2% vs YoY 2.8% (z +3.5),2026-06
+MY,Warning,FX valuation extreme,"REER +9.7% vs 5y average (z +2.6): rich, room to cut",2026-06
+MY,Warning,Inflation momentum breakout,6m annualised CPI 3.0% vs YoY 2.0% (z +2.5),2026-06
+PE,Warning,Inflation momentum breakout,6m annualised CPI 7.8% vs YoY 3.9% (z +2.4),2026-06
+PH,Warning,Inflation momentum breakout,6m annualised CPI 11.0% vs YoY 6.8% (z +3.2),2026-06
+MX,Warning,Models disagree,Ridge 7.43% vs RF 5.76% (+167bp apart): treat the fair value with care,2026-07
+CO,Warning,FX valuation extreme,"REER +25.8% vs 5y average (z +2.2): rich, room to cut",2026-07
+ZA,Warning,Inflation momentum breakout,6m annualised CPI 7.7% vs YoY 5.0% (z +2.2),2026-07
+CZ,Warning,Models disagree,Ridge 1.66% vs RF 3.83% (-216bp apart): treat the fair value with care,2026-07
+IN,Warning,FX valuation extreme,"REER -9.7% vs 5y average (z -2.5): cheap, constrains cuts",2026-07
+TH,Warning,Inflation momentum breakout,6m annualised CPI 5.4% vs YoY 2.4% (z +2.6),2026-07
+PE,Warning,Inflation momentum breakout,6m annualised CPI 7.7% vs YoY 4.0% (z +2.3),2026-07
+MX,Warning,Models disagree,Ridge 7.12% vs RF 5.42% (+170bp apart): treat the fair value with care,2026-08
+CO,Warning,FX valuation extreme,"REER +34.2% vs 5y average (z +2.9): rich, room to cut",2026-08
+CZ,Warning,Models disagree,Ridge 1.66% vs RF 3.72% (-206bp apart): treat the fair value with care,2026-08
+IN,Warning,FX valuation extreme,"REER -9.3% vs 5y average (z -2.4): cheap, constrains cuts",2026-08
+PE,Warning,Inflation momentum breakout,6m annualised CPI 8.1% vs YoY 4.1% (z +2.3),2026-08
+MX,Warning,Models disagree,Ridge 7.20% vs RF 5.58% (+162bp apart): treat the fair value with care,2026-09
+MX,Warning,Inflation momentum breakout,6m annualised CPI 1.6% vs YoY 3.3% (z -2.0),2026-09
+CL,Warning,Inflation momentum breakout,6m annualised CPI 6.4% vs YoY 4.1% (z +2.1),2026-09
+CO,Warning,FX valuation extreme,"REER +38.0% vs 5y average (z +3.2): rich, room to cut",2026-09
+CZ,Warning,Models disagree,Ridge 1.78% vs RF 3.71% (-192bp apart): treat the fair value with care,2026-09
+IN,Warning,FX valuation extreme,"REER -9.4% vs 5y average (z -2.4): cheap, constrains cuts",2026-09
+TH,Warning,Inflation momentum breakout,6m annualised CPI 5.6% vs YoY 2.5% (z +2.2),2026-09
+MX,Warning,Models disagree,Ridge 7.30% vs RF 5.79% (+151bp apart): treat the fair value with care,2026-10
+MX,Warning,Inflation momentum breakout,6m annualised CPI 0.7% vs YoY 3.5% (z -2.6),2026-10
+CO,Warning,FX valuation extreme,"REER +34.8% vs 5y average (z +2.8): rich, room to cut",2026-10
+CZ,Warning,Models disagree,Ridge 1.94% vs RF 3.73% (-178bp apart): treat the fair value with care,2026-10
+IN,Warning,FX valuation extreme,"REER -9.0% vs 5y average (z -2.3): cheap, constrains cuts",2026-10
+TH,Warning,Inflation momentum breakout,6m annualised CPI 6.6% vs YoY 2.8% (z +2.5),2026-10
+CL,Warning,Models disagree,Ridge 4.40% vs RF 6.38% (-199bp apart): treat the fair value with care,2026-11
+CO,Warning,FX valuation extreme,"REER +34.1% vs 5y average (z +2.8): rich, room to cut",2026-11
+CZ,Warning,Models disagree,Ridge 1.91% vs RF 3.63% (-172bp apart): treat the fair value with care,2026-11
+IN,Warning,FX valuation extreme,"REER -8.1% vs 5y average (z -2.1): cheap, constrains cuts",2026-11

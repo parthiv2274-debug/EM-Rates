@@ -1,0 +1,330 @@
+{
+  "as_of": "November 2026",
+  "generated": "2026-12-11 12:54 UTC",
+  "gap_model": "ens",
+  "conventions": {
+    "track_record_window_months": 6,
+    "move_threshold_bp": 25,
+    "fed_beta_window_years": 10,
+    "scenario_fed_shock_bp": 100
+  },
+  "thresholds": {
+    "alert_z": 2.0,
+    "critical_z": 2.5,
+    "disagree_bp": 150
+  },
+  "alert_counts": {
+    "Warning": 4
+  },
+  "alerts": [
+    {
+      "country": "Chile",
+      "severity": "Warning",
+      "rule": "Models disagree",
+      "detail": "Ridge 4.40% vs RF 6.38% (-199bp apart): treat the fair value with care",
+      "status": "new"
+    },
+    {
+      "country": "Colombia",
+      "severity": "Warning",
+      "rule": "FX valuation extreme",
+      "detail": "REER +34.1% vs 5y average (z +2.8): rich, room to cut",
+      "status": "ongoing"
+    },
+    {
+      "country": "Czechia",
+      "severity": "Warning",
+      "rule": "Models disagree",
+      "detail": "Ridge 1.91% vs RF 3.63% (-172bp apart): treat the fair value with care",
+      "status": "ongoing"
+    },
+    {
+      "country": "India",
+      "severity": "Warning",
+      "rule": "FX valuation extreme",
+      "detail": "REER -8.1% vs 5y average (z -2.1): cheap, constrains cuts",
+      "status": "ongoing"
+    },
+    {
+      "country": "Mexico",
+      "severity": "Warning",
+      "rule": "Models disagree",
+      "detail": "Ridge 7.30% vs RF 5.79% (+151bp apart): treat the fair value with care",
+      "status": "resolved"
+    },
+    {
+      "country": "Mexico",
+      "severity": "Warning",
+      "rule": "Inflation momentum breakout",
+      "detail": "6m annualised CPI 0.7% vs YoY 3.5% (z -2.6)",
+      "status": "resolved"
+    },
+    {
+      "country": "Thailand",
+      "severity": "Warning",
+      "rule": "Inflation momentum breakout",
+      "detail": "6m annualised CPI 6.6% vs YoY 2.8% (z +2.5)",
+      "status": "resolved"
+    }
+  ],
+  "most_overtight": [
+    {
+      "country": "Colombia",
+      "gap_bp": 386,
+      "z": 1.5,
+      "policy_rate": 12.25,
+      "fair_value": 8.39
+    },
+    {
+      "country": "Indonesia",
+      "gap_bp": 95,
+      "z": 1.2,
+      "policy_rate": 6.0,
+      "fair_value": 5.05
+    },
+    {
+      "country": "Czechia",
+      "gap_bp": 123,
+      "z": 0.8,
+      "policy_rate": 4.0,
+      "fair_value": 2.77
+    }
+  ],
+  "most_overloose": [
+    {
+      "country": "China",
+      "gap_bp": -132,
+      "z": -1.1,
+      "policy_rate": 3.0,
+      "fair_value": 4.32
+    },
+    {
+      "country": "Thailand",
+      "gap_bp": -255,
+      "z": -1.0,
+      "policy_rate": 1.0,
+      "fair_value": 3.55
+    },
+    {
+      "country": "India",
+      "gap_bp": -103,
+      "z": -1.0,
+      "policy_rate": 5.25,
+      "fair_value": 6.28
+    }
+  ],
+  "real_rate_top": [
+    {
+      "country": "Brazil",
+      "real_rate": 9.1
+    },
+    {
+      "country": "Turkey",
+      "real_rate": 6.2
+    },
+    {
+      "country": "Colombia",
+      "real_rate": 5.9
+    }
+  ],
+  "real_rate_bottom": [
+    {
+      "country": "Peru",
+      "real_rate": -0.8
+    },
+    {
+      "country": "Philippines",
+      "real_rate": -2.3
+    },
+    {
+      "country": "Thailand",
+      "real_rate": -2.9
+    }
+  ],
+  "rv_pairs": [
+    {
+      "trade": "Receive Colombia / pay China",
+      "z_spread": 2.6,
+      "gap_spread_bp": 519
+    },
+    {
+      "trade": "Receive Colombia / pay Thailand",
+      "z_spread": 2.6,
+      "gap_spread_bp": 641
+    },
+    {
+      "trade": "Receive Indonesia / pay China",
+      "z_spread": 2.3,
+      "gap_spread_bp": 227
+    }
+  ],
+  "cycles": [
+    {
+      "country": "Brazil",
+      "status": "cutting",
+      "since": "2026-03",
+      "depth_bp": -125,
+      "pct_of_typical_depth": 25
+    },
+    {
+      "country": "Colombia",
+      "status": "hiking",
+      "since": "2026-02",
+      "depth_bp": 300,
+      "pct_of_typical_depth": 109
+    },
+    {
+      "country": "Mexico",
+      "status": "cutting",
+      "since": "2024-03",
+      "depth_bp": -500,
+      "pct_of_typical_depth": 160
+    },
+    {
+      "country": "Czechia",
+      "status": "hiking",
+      "since": "2026-06",
+      "depth_bp": 50,
+      "pct_of_typical_depth": 24
+    },
+    {
+      "country": "Hungary",
+      "status": "cutting",
+      "since": "2026-02",
+      "depth_bp": -100,
+      "pct_of_typical_depth": 33
+    },
+    {
+      "country": "Poland",
+      "status": "cutting",
+      "since": "2025-05",
+      "depth_bp": -200,
+      "pct_of_typical_depth": 89
+    },
+    {
+      "country": "South Africa",
+      "status": "hiking",
+      "since": "2026-05",
+      "depth_bp": 50,
+      "pct_of_typical_depth": 12
+    },
+    {
+      "country": "Indonesia",
+      "status": "hiking",
+      "since": "2026-05",
+      "depth_bp": 125,
+      "pct_of_typical_depth": 71
+    },
+    {
+      "country": "Korea",
+      "status": "hiking",
+      "since": "2026-07",
+      "depth_bp": 50,
+      "pct_of_typical_depth": 40
+    },
+    {
+      "country": "Thailand",
+      "status": "cutting",
+      "since": "2024-10",
+      "depth_bp": -150,
+      "pct_of_typical_depth": 120
+    }
+  ],
+  "scenario_highlights": {
+    "Fed -100bp": [
+      {
+        "country": "Brazil",
+        "fair_value_change_bp": -11
+      },
+      {
+        "country": "India",
+        "fair_value_change_bp": -9
+      },
+      {
+        "country": "Colombia",
+        "fair_value_change_bp": -9
+      }
+    ],
+    "Fed +100bp": [
+      {
+        "country": "India",
+        "fair_value_change_bp": 11
+      },
+      {
+        "country": "Brazil",
+        "fair_value_change_bp": -9
+      },
+      {
+        "country": "Malaysia",
+        "fair_value_change_bp": 6
+      }
+    ],
+    "USD +10%": [
+      {
+        "country": "Brazil",
+        "fair_value_change_bp": 8
+      },
+      {
+        "country": "Chile",
+        "fair_value_change_bp": 8
+      },
+      {
+        "country": "Malaysia",
+        "fair_value_change_bp": 7
+      }
+    ],
+    "Global inflation +1pp": [
+      {
+        "country": "Poland",
+        "fair_value_change_bp": 106
+      },
+      {
+        "country": "Indonesia",
+        "fair_value_change_bp": 94
+      },
+      {
+        "country": "Thailand",
+        "fair_value_change_bp": 84
+      }
+    ],
+    "Risk-off (Fed +100bp, USD +10%)": [
+      {
+        "country": "India",
+        "fair_value_change_bp": 18
+      },
+      {
+        "country": "Malaysia",
+        "fair_value_change_bp": 13
+      },
+      {
+        "country": "Czechia",
+        "fair_value_change_bp": 13
+      }
+    ]
+  },
+  "highest_fed_beta_10y": [
+    {
+      "country": "Hungary",
+      "beta_bp_per_100bp": 150
+    },
+    {
+      "country": "Colombia",
+      "beta_bp_per_100bp": 145
+    },
+    {
+      "country": "Turkey",
+      "beta_bp_per_100bp": 144
+    }
+  ],
+  "model_skill": {
+    "alert_hit_rate_pct": 40,
+    "alert_base_rate_pct": 26,
+    "alert_episodes": 42
+  },
+  "data_caveats": [
+    "India cpi_yoy: last 2026-09 (lagging)",
+    "India rate: last 2026-09 (lagging)",
+    "Korea rate: last 2026-10 (lagging)",
+    "US cpi_yoy: last 2026-09 (lagging)"
+  ]
+}

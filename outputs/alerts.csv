@@ -1,0 +1,8 @@
+country,severity,rule,detail,status,name,as_of
+CL,Warning,Models disagree,Ridge 4.40% vs RF 6.38% (-199bp apart): treat the fair value with care,new,Chile,2026-11
+CO,Warning,FX valuation extreme,"REER +34.1% vs 5y average (z +2.8): rich, room to cut",ongoing,Colombia,2026-11
+CZ,Warning,Models disagree,Ridge 1.91% vs RF 3.63% (-172bp apart): treat the fair value with care,ongoing,Czechia,2026-11
+IN,Warning,FX valuation extreme,"REER -8.1% vs 5y average (z -2.1): cheap, constrains cuts",ongoing,India,2026-11
+MX,Warning,Models disagree,Ridge 7.30% vs RF 5.79% (+151bp apart): treat the fair value with care,resolved,Mexico,2026-11
+MX,Warning,Inflation momentum breakout,6m annualised CPI 0.7% vs YoY 3.5% (z -2.6),resolved,Mexico,2026-11
+TH,Warning,Inflation momentum breakout,6m annualised CPI 6.6% vs YoY 2.8% (z +2.5),resolved,Thailand,2026-11
